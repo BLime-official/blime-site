@@ -1,0 +1,996 @@
+/* 스크래핑 대시보드(scraping_dashboard.html)만 쓰는 스타일. base.css 다음에 싣는다.
+   두 탭(아이허브, 쿠팡)이 같은 뼈대다: 요약 카드(한 줄 네 칸 · 막대 · 성공률/품절) → (아이허브만) 신규 상품 차트 → 연속 실패 목록
+   → (쿠팡만) 판매자 배송으로 바뀐 링크 목록. 그 목록은 실패 목록과 같은 표(.fail-table)에 .seller-table을 더한 것이다. */
+
+/* 운영자 카드 시안의 글자·연한 배경 토큰. 공통 base.css를 변경하지 않는다. */
+:root,
+[data-theme="light"] {
+    --success-ink: #047857;
+    --success-wash: rgba(16, 185, 129, 0.12);
+    --warning-ink: #B45309;
+    --warning-wash: rgba(245, 158, 11, 0.14);
+    --danger-ink: #DC2626;
+    --danger-wash: rgba(239, 68, 68, 0.10);
+}
+
+[data-theme="dark"] {
+    --secondary-color: #60A5FA;
+    --success-ink: #34D399;
+    --success-wash: rgba(16, 185, 129, 0.18);
+    --warning-ink: #FBBF24;
+    --warning-wash: rgba(245, 158, 11, 0.18);
+    --danger-color: #F87171;
+    --danger-ink: #FCA5A5;
+    --danger-wash: rgba(239, 68, 68, 0.18);
+    --store-coupang-wash: rgba(79, 125, 255, 0.16);
+    --store-coupang-wash-ink: #93B4FF;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.scraping-dashboard-page .container {
+    padding-top: 28px;
+}
+
+.dashboard-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 16px;
+}
+
+.dashboard-header h1 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+}
+
+.admin-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--success-wash);
+    color: var(--success-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-pill .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success-color);
+}
+
+.admin-pill.pending-count {
+    background: var(--store-coupang-wash);
+    color: var(--store-coupang-wash-ink);
+}
+
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 0 11px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-ghost:hover {
+    border-color: var(--text-tertiary);
+    color: var(--text-primary);
+}
+
+/* 출처 탭 */
+.dash-tabs {
+    display: flex;
+    gap: 4px;
+    width: fit-content;
+    margin-bottom: 16px;
+    padding: 4px;
+    background: var(--bg-tertiary);
+    border-radius: 10px;
+}
+
+.dash-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    min-width: 128px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dash-tab[aria-selected="true"] {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* 그 탭의 실패 수. 0이면 템플릿이 그리지 않는다. */
+.tab-count {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background: var(--danger-color);
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 20px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 패널 카드: 요약 · 차트 · 실패 목록이 모두 같은 카드다. */
+.panel {
+    margin-bottom: 16px;
+    padding: 20px 24px;
+    background: var(--bg-primary);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+.panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 16px;
+    margin-bottom: 14px;
+}
+
+.panel-head h2 {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+}
+
+.panel-meta {
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+}
+
+.panel-meta strong {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 요약 네 칸: 전체 · 오늘 수집 · 실패 · 대기. 모든 화면 폭에서 한 줄이다. */
+.summary-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.summary-strip .cell {
+    min-width: 0;
+    padding: 12px 16px;
+}
+
+.summary-strip .cell + .cell {
+    border-left: 1px solid var(--border-color);
+}
+
+.summary-strip .value {
+    font-size: 1.375rem;
+    line-height: 1.2;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--text-primary);
+}
+
+.summary-strip .label {
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.summary-strip .ok .value { color: var(--success-color); }
+.summary-strip .bad .value { color: var(--danger-color); }
+.summary-strip .zero .value { color: var(--text-tertiary); }
+
+/* 성공 · 실패 · 대기 비율 막대. 색이 위 칸의 숫자 색과 같아 범례가 없다. 회색 바탕이 대기다. */
+.status-bar {
+    display: flex;
+    height: 8px;
+    margin-top: 12px;
+    background: var(--bg-tertiary);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.status-bar .seg {
+    height: 100%;
+}
+
+.status-bar .seg.ok {
+    background: var(--success-color);
+}
+
+.status-bar .seg.bad {
+    background: var(--danger-color);
+}
+
+.status-bar .seg + .seg {
+    margin-left: 2px;
+}
+
+.status-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: 10px;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+}
+
+.status-foot strong {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 판매자 배송 개수(쿠팡 탭). 상세 페이지의 판매자 배송 칩과 같은 앰버색 글자다. */
+.status-foot .seller {
+    color: #B45309;
+}
+
+[data-theme="dark"] .status-foot .seller {
+    color: #FBBF24;
+}
+
+/* 단계별(우선순위) 진행: 단계가 두 개 이상일 때만 나온다. 한 줄에 이름 · 막대 · 수치. */
+.stage-list {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.stage {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr) 128px;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8125rem;
+}
+
+.stage + .stage {
+    margin-top: 8px;
+}
+
+.stage .name {
+    color: var(--text-primary);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.stage .status-bar {
+    height: 6px;
+    margin-top: 0;
+}
+
+.stage .nums {
+    color: var(--text-secondary);
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 신규 상품 차트: 상자 안의 상자 없이 낮게. 상세 페이지도 `.chart-container`를 쓰므로 이름을 따로 둔다. */
+.trend-chart {
+    position: relative;
+    height: 180px;
+}
+
+.trend-chart canvas {
+    max-height: 100%;
+}
+
+/* 연속 실패 목록: 두 탭이 같은 표다. 고정 레이아웃이라 숫자 열 폭을 먼저 정하고 남는 폭을 이름 열이 쓴다.
+   긴 URL·상품명이 열을 밀어내 표가 카드 밖으로 나가지 않는다. 쿠팡 탭의 판매자 배송 목록(.seller-table)도 이 규칙을 그대로 받는다. */
+.fail-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.fail-table th {
+    padding: 8px 12px;
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+.fail-table th.col-reason {
+    width: 128px;
+}
+
+.fail-table th.col-count {
+    width: 96px;
+}
+
+.fail-table th.col-time {
+    width: 184px;
+}
+
+.fail-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.875rem;
+}
+
+.fail-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.fail-table .name-cell,
+.fail-table .name-cell > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fail-table .name-cell > * {
+    display: block;
+}
+
+.fail-table .name-cell a {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.fail-table .name-cell a:hover {
+    text-decoration: underline;
+}
+
+.fail-table .count-cell {
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
+.fail-table .time-cell {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 값 앞 라벨은 표 머리글이 숨는 모바일 카드에서만 보인다. */
+.fail-table .cell-label {
+    display: none;
+}
+
+/* 쿠팡 실패 사유 */
+.reason {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.reason.warn {
+    background: var(--warning-wash);
+    color: var(--warning-ink);
+}
+
+.reason.danger {
+    background: var(--danger-wash);
+    color: var(--danger-ink);
+}
+
+/* 48시간 넘게 성공하지 못해 상세 페이지에서 쿠팡 비교가 빠졌다. */
+.hidden-flag {
+    display: inline-block;
+    margin-left: 2px;
+    padding: 1px 6px;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: 4px;
+    color: var(--danger-ink);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    vertical-align: 1px;
+}
+
+/* ===== 신규: 운영자 쿠팡 수동 검토 UI ===== */
+.review-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.review-banner.error {
+    background: var(--danger-wash);
+    border-color: rgba(239, 68, 68, 0.35);
+    color: var(--danger-ink);
+}
+
+.review-banner strong {
+    color: var(--text-primary);
+}
+
+.review-banner.error strong {
+    color: var(--danger-ink);
+}
+
+.review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.review-card {
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.review-card.is-pending {
+    border-color: rgba(52, 106, 255, 0.45);
+    background: var(--store-coupang-wash);
+}
+
+.review-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px 14px;
+}
+
+.review-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 380px;
+}
+
+.review-name {
+    color: var(--secondary-color);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+    min-width: 0;
+}
+
+.review-title-wrap .reason {
+    flex-shrink: 0;
+    max-width: 45%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+span.review-name { color: var(--text-primary); }
+a.review-name:hover { text-decoration: underline; }
+
+.review-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.review-meta .fail-cnt {
+    color: var(--danger-ink);
+    font-weight: 700;
+}
+
+/* 감지 스냅샷 + 확인 링크 영역 */
+.review-detail-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+}
+
+.snapshot-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1 1 320px;
+    font-size: 0.8125rem;
+}
+
+.snapshot-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 6px;
+    min-width: 0;
+}
+
+.snap-label {
+    color: var(--text-tertiary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.snap-old {
+    color: var(--text-secondary);
+    text-decoration: line-through;
+    overflow-wrap: anywhere;
+}
+
+.snap-arrow {
+    color: var(--text-tertiary);
+    font-weight: 700;
+}
+
+.snap-new {
+    color: var(--text-primary);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.snap-code {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.snap-sub {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+/* 확인 링크 버튼 2개 (폴센트 + 쿠팡 파트너스) */
+.verify-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ext-link:hover {
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+.ext-link.coupang {
+    border-color: rgba(52, 106, 255, 0.35);
+    background: var(--store-coupang-wash);
+    color: var(--store-coupang-wash-ink);
+}
+
+.ext-link .partner-tag {
+    padding: 0 5px;
+    border-radius: 4px;
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+}
+
+.review-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+}
+
+.review-actions-row.is-idle {
+    justify-content: flex-end;
+}
+
+.pending-badge {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--store-coupang-wash-ink);
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.pending-chip {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--store-coupang-ink);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+[data-theme="dark"] .pending-chip {
+    background: #346AFF;
+    color: #fff;
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.act-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    min-width: 0;
+    padding: 0 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.act-btn:not(:disabled):hover { filter: brightness(0.97); }
+.act-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.act-btn.approve {
+    border-color: var(--success-color);
+    background: var(--success-wash);
+    color: var(--success-ink);
+}
+
+.act-btn.seller {
+    border-color: var(--warning-color);
+    background: var(--warning-wash);
+    color: var(--warning-ink);
+}
+
+.act-btn.rocket {
+    border-color: var(--store-coupang-ink);
+    background: var(--store-coupang-wash);
+    color: var(--store-coupang-wash-ink);
+}
+
+.act-btn.danger {
+    border-color: rgba(239, 68, 68, 0.45);
+    background: var(--bg-primary);
+    color: var(--danger-ink);
+}
+
+.act-btn.danger-solid {
+    border-color: var(--danger-color);
+    background: var(--danger-color);
+    color: #fff;
+}
+
+.confirm-inline {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: var(--danger-wash);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--danger-ink);
+    overflow-wrap: anywhere;
+}
+
+.row-error {
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: var(--danger-wash);
+    color: var(--danger-ink);
+    font-size: 0.8125rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    overflow-wrap: anywhere;
+}
+
+/* 빈 상태 */
+.empty-state {
+    padding: 28px 16px;
+    text-align: center;
+    border: 1px dashed var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.empty-state strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+}
+
+.timestamp {
+    text-align: center;
+    margin-top: 24px;
+    padding: 16px;
+    color: var(--text-tertiary);
+    font-size: 0.875rem;
+    border-top: 1px solid var(--border-color);
+}
+
+/* 모바일: 요약 네 칸은 그대로 한 줄, 차트는 낮게, 실패 표는 행마다 카드 한 장. */
+@media (max-width: 768px) {
+    /* 하단 탭바가 없는 페이지라, 모바일 공통 규칙이 탭바 자리로 비워 두는 여백을 되돌린다. */
+    body.scraping-dashboard-page {
+        padding-bottom: 0;
+    }
+
+    .scraping-dashboard-page .container {
+        padding-top: 16px;
+    }
+
+    .dashboard-header {
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.25rem;
+    }
+
+    .dash-tabs {
+        width: auto;
+        margin-bottom: 12px;
+    }
+
+    .dash-tab {
+        flex: 1;
+        min-width: 0;
+        padding: 0 12px;
+    }
+
+    .panel {
+        margin-bottom: 12px;
+        padding: 14px 16px;
+    }
+
+    .panel-head {
+        margin-bottom: 10px;
+    }
+
+    .panel-head h2 {
+        font-size: 1rem;
+    }
+
+    .summary-strip .cell {
+        padding: 10px 8px;
+    }
+
+    .summary-strip .value {
+        font-size: 1.0625rem;
+    }
+
+    .summary-strip .label {
+        font-size: 0.75rem;
+    }
+
+    /* 이름 · 수치가 한 줄, 막대는 그 아래 줄 */
+    .stage {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 8px;
+    }
+
+    .stage .status-bar {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .trend-chart {
+        height: 120px;
+    }
+
+    .fail-table,
+    .fail-table tbody {
+        display: block;
+    }
+
+    .fail-table thead {
+        display: none;
+    }
+
+    /* 첫 줄 이름, 둘째 줄 사유(아이허브는 우선순위) · 연속 실패, 셋째 줄 시각. 판매자 배송 목록은 이름과 시각뿐이라
+       둘째 줄이 높이 0으로 비고, 이름과 시각 사이는 줄 간격 두 번(8px)이다. */
+    .fail-table tr {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+            "name name"
+            "reason count"
+            "time time";
+        gap: 4px 6px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .fail-table tbody tr:first-child {
+        padding-top: 0;
+    }
+
+    .fail-table tbody tr:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+
+    .fail-table td {
+        padding: 0;
+        border-bottom: 0;
+        font-size: 0.8125rem;
+    }
+
+    .fail-table .name-cell {
+        grid-area: name;
+    }
+
+    .fail-table .reason-cell {
+        grid-area: reason;
+    }
+
+    .fail-table .count-cell {
+        grid-area: count;
+    }
+
+    .fail-table .time-cell {
+        grid-area: time;
+    }
+
+    .fail-table .count-cell::before {
+        content: "·";
+        margin-right: 6px;
+        color: var(--text-tertiary);
+        font-weight: 400;
+    }
+
+    /* 이름은 두 줄까지 보이고 그 뒤를 자른다. 하이픈 없는 긴 slug도 칸 안에서 끊는다. */
+    .fail-table .name-cell > * {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .fail-table .cell-label {
+        display: inline;
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+
+    .review-card { padding: 12px; gap: 8px; }
+    .review-title-wrap { flex-direction: column; gap: 4px; flex-basis: 100%; }
+    .review-title-wrap .reason { max-width: 100%; }
+    .review-name { font-size: 0.875rem; line-height: 1.4; }
+    .review-meta { font-size: 0.75rem; }
+
+    .review-detail-row { padding: 9px 10px; gap: 8px; }
+    .snapshot-box { flex-basis: 100%; }
+
+    .verify-links { width: 100%; }
+    .ext-link { flex: 1 1 auto; justify-content: center; min-height: 36px; font-size: 0.75rem; padding: 0 8px; }
+
+    .review-actions-row { flex-direction: column; align-items: stretch; gap: 8px; }
+    .action-buttons { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .action-buttons.cols-3 .act-btn.danger,
+    .action-buttons.cols-option .act-btn.approve { grid-column: 1 / -1; }
+    .action-buttons.cols-1 { grid-template-columns: 1fr; }
+
+    .timestamp {
+        margin-top: 16px;
+    }
+}
+
+/* 아주 좁은 휴대폰(360px 이하): 요약 네 칸에 다섯 자리 숫자(12,345)가 들어가게 여백을 줄인다. */
+@media (max-width: 360px) {
+    .panel {
+        padding: 12px;
+    }
+
+    .summary-strip .cell {
+        padding: 8px 4px 8px 6px;
+    }
+
+    .summary-strip .value {
+        font-size: 0.9375rem;
+    }
+}
