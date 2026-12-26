@@ -924,6 +924,37 @@ a.btn-secondary {
     color: var(--store-iherb-ink);
 }
 
+.affiliate-disclosure {
+    margin: 10px 0 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--primary-text);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+.disclosure-marker {
+    display: inline-block;
+    vertical-align: 1px;
+    margin-right: 6px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: #1F2937;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.55;
+    white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+    .disclosure-marker {
+        border: 1px solid CanvasText;
+    }
+}
+
 /* 판매처 행: 정보만. 이동은 아래 구매 버튼이 맡는다 */
 .store-offers {
     list-style: none;
@@ -1320,6 +1351,16 @@ a.btn-secondary {
     }
 
     .store-compare-verdict .verdict-eyebrow {
+        font-size: 12px;
+    }
+
+    .affiliate-disclosure {
+        margin-top: 6px;
+        font-size: 14px;
+    }
+
+    .disclosure-marker {
+        padding: 0 5px;
         font-size: 12px;
     }
 

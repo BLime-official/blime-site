@@ -1,6 +1,6 @@
 /* 스크래핑 대시보드(scraping_dashboard.html)만 쓰는 스타일. base.css 다음에 싣는다.
-   두 탭(아이허브, 쿠팡)이 같은 뼈대다: 요약 카드(한 줄 네 칸 · 막대 · 성공률/품절) → (아이허브만) 신규 상품 차트 → 연속 실패 목록
-   → (쿠팡만) 판매자 배송으로 바뀐 링크 목록 → 최근 로켓직구로 돌아온 링크 목록.
+   아이허브: 다섯 칸 요약 → 연속 실패 목록 → 판매 제한 목록 → 신규 상품 차트.
+   쿠팡: 네 칸 요약 → 연속 실패 목록 → 판매자 배송으로 바뀐 링크 목록 → 최근 로켓직구로 돌아온 링크 목록.
    두 배송 목록은 실패 목록과 같은 표(.fail-table)에 각각 .seller-table, .rocket-return-table을 더한 것이다. */
 
 /* 운영자 카드 시안의 글자·연한 배경 토큰. 공통 base.css를 변경하지 않는다. */
@@ -30,6 +30,11 @@
 
 .scraping-dashboard-page .container {
     padding-top: 28px;
+}
+
+.scraping-dashboard-page :focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 3px;
 }
 
 .dashboard-header {
@@ -142,7 +147,7 @@
     height: 20px;
     padding: 0 6px;
     border-radius: 10px;
-    background: var(--danger-color);
+    background: #B91C1C;
     color: #fff;
     font-size: 0.75rem;
     line-height: 20px;
@@ -1030,4 +1035,218 @@ a.review-name:hover { text-decoration: underline; }
     .summary-strip .value {
         font-size: 0.9375rem;
     }
+}
+
+/* 아이허브 판매 제한은 실패와 별도로 표시한다. */
+:root:not([data-theme="dark"]) .scraping-dashboard-page .dash-tabs,
+:root:not([data-theme="dark"]) .scraping-dashboard-page .timestamp {
+    --text-secondary: #596475;
+}
+
+.scraping-dashboard-page .timestamp .update-time {
+    color: var(--text-secondary);
+}
+
+:root:not([data-theme="dark"]) #panel-iherb {
+    --text-secondary: #596475;
+    --warning-ink: #934107;
+    --danger-ink: #B91C1C;
+}
+
+#panel-iherb .summary-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+#panel-iherb .summary-strip .ok .value { color: var(--success-ink); }
+#panel-iherb .summary-strip .hold .value { color: var(--warning-ink); }
+#panel-iherb .summary-strip .bad .value,
+#panel-iherb .count-cell { color: var(--danger-ink); }
+#panel-iherb .summary-strip .zero .value { color: var(--text-secondary); }
+
+#panel-iherb .status-bar .seg { min-width: 3px; }
+#panel-iherb .status-bar .seg.hold { background: var(--warning-color); }
+
+/* 차트 라이브러리의 고정 파랑 선과 회색 눈금 글자를 다크 배경에서도 읽을 수 있게 한다. */
+[data-theme="dark"] #newProductsChart { filter: brightness(1.8); }
+
+#panel-iherb .status-foot {
+    gap: 4px 20px;
+    align-items: baseline;
+}
+
+#panel-iherb .status-foot strong { font-size: 0.875rem; }
+#panel-iherb .status-foot .rate { color: var(--success-ink); }
+#panel-iherb .status-foot .formula { font-size: 0.75rem; }
+
+.iherb-empty {
+    margin-top: 14px;
+}
+
+.iherb-summary-error {
+    padding: 14px;
+    border-radius: 8px;
+    background: var(--danger-wash);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    word-break: keep-all;
+}
+
+.iherb-summary-error strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--danger-ink);
+}
+
+#iherbRestrictedPanel {
+    padding: 0;
+}
+
+#iherbRestrictedPanel summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 20px;
+    padding: 18px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    list-style: none;
+}
+
+#iherbRestrictedPanel summary::-webkit-details-marker { display: none; }
+#iherbRestrictedPanel summary:hover { background: var(--bg-secondary); }
+#iherbRestrictedPanel summary:focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: -3px;
+}
+
+.hold-title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 1.0625rem;
+    font-weight: 700;
+}
+
+.hold-label {
+    padding: 2px 9px;
+    border-radius: 20px;
+    background: var(--warning-wash);
+    color: var(--warning-ink);
+    font-size: 0.8125rem;
+}
+
+.hold-totals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+}
+
+.hold-totals b {
+    margin-left: 3px;
+    color: var(--text-primary);
+}
+
+.hold-note {
+    grid-column: 1 / 3;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    word-break: keep-all;
+}
+
+.hold-toggle {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 4px;
+    color: var(--secondary-color);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.hold-toggle::before { content: "목록 보기"; }
+.hold-toggle::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translateY(-2px);
+}
+
+#iherbRestrictedPanel[open] .hold-toggle::before { content: "접기"; }
+#iherbRestrictedPanel[open] .hold-toggle::after { transform: rotate(225deg) translate(-1px, -2px); }
+
+.hold-rows { padding: 0 24px 16px; }
+.restricted-table th:first-child { width: 124px; }
+.restricted-table th:last-child { width: 132px; }
+.restricted-table .reason-cell { font-weight: 600; color: var(--warning-ink); }
+.restricted-table .code { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+
+#panel-iherb .fail-table .name-cell,
+#panel-iherb .fail-table .name-cell > * {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+    text-overflow: clip;
+}
+
+#panel-iherb .fail-table .name-cell > * {
+    display: block;
+    -webkit-line-clamp: initial;
+    line-clamp: initial;
+}
+
+@media (max-width: 768px) {
+    #panel-iherb .summary-strip .cell {
+        padding: 10px 2px;
+        text-align: center;
+    }
+
+    #panel-iherb .summary-strip .value { font-size: 1rem; }
+    #panel-iherb .summary-strip .label { font-size: 0.75rem; }
+    #panel-iherb .status-foot {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 14px;
+    }
+
+    #panel-iherb .status-foot .formula { grid-row: 2; grid-column: 1 / -1; }
+
+    #iherbRestrictedPanel summary {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 7px;
+        padding: 14px 16px;
+    }
+
+    .hold-title { font-size: 1rem; }
+    .hold-toggle { grid-column: 2; grid-row: 1; }
+    .hold-totals { grid-column: 1 / -1; gap: 4px 14px; }
+    .hold-note { grid-column: 1 / -1; }
+    .hold-rows { padding: 0 16px 14px; }
+
+    .restricted-table tr {
+        grid-template-areas: "name name" "reason code";
+        gap: 4px 14px;
+    }
+
+    .restricted-table tbody tr:first-child {
+        padding-top: 10px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .restricted-table .code { grid-area: code; }
+}
+
+@media (max-width: 360px) {
+    #panel-iherb .summary-strip .cell { padding-inline: 1px; }
+    #panel-iherb .summary-strip .value { font-size: 0.8125rem; }
+    #panel-iherb .summary-strip .label { font-size: 0.6875rem; }
+    .hold-totals { gap: 6px; }
+    .hold-note { font-size: 0.75rem; }
 }
