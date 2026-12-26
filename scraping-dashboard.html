@@ -45,7 +45,7 @@
 
         
         <div class="dash-tabs" role="tablist" aria-label="수집 출처">
-            <button type="button" class="dash-tab" role="tab" id="tab-iherb" aria-controls="panel-iherb" aria-selected="true" data-tab="iherb">아이허브 <span class="tab-count"><span class="sr-only">실패 </span>22</span></button>
+            <button type="button" class="dash-tab" role="tab" id="tab-iherb" aria-controls="panel-iherb" aria-selected="true" data-tab="iherb">아이허브</button>
             <button type="button" class="dash-tab" role="tab" id="tab-coupang" aria-controls="panel-coupang" aria-selected="false" tabindex="-1" data-tab="coupang">쿠팡</button>
         </div>
 
@@ -54,39 +54,217 @@
             <section class="panel">
                 <div class="panel-head">
                     <h2>오늘의 아이허브 수집</h2>
-                    <span class="panel-meta">마지막 수집 <strong>12-26 07:06</strong></span>
+                    
+                    <span class="panel-meta">마지막 수집 <strong>12-26 20:29</strong></span>
+                    
                 </div>
+                
                 <div class="summary-strip">
                     
                     <div class="cell">
-                        <div class="value">1,390</div>
+                        <div class="value">1,393</div>
                         <div class="label">전체 URL</div>
                     </div>
                     
                     <div class="cell ok">
                         <div class="value">1,368</div>
-                        <div class="label">오늘 수집</div>
+                        <div class="label">성공</div>
                     </div>
                     
-                    <div class="cell bad">
+                    <div class="cell hold">
                         <div class="value">22</div>
-                        <div class="label">실패</div>
+                        <div class="label">판매 제한</div>
                     </div>
                     
                     <div class="cell zero">
                         <div class="value">0</div>
+                        <div class="label">실패</div>
+                    </div>
+                    
+                    <div class="cell">
+                        <div class="value">3</div>
                         <div class="label">대기</div>
                     </div>
                     
                 </div>
-                <div class="status-bar" role="img" aria-label="성공 1,368 · 실패 22 · 대기 0"><span class="seg ok" style="width: 98.42%"></span><span class="seg bad" style="width: 1.58%"></span></div>
+                <div class="status-bar" role="img" aria-label="성공 1,368 · 판매 제한 22 · 실패 0 · 대기 3"><span class="seg ok" style="width: 98.21%"></span><span class="seg hold" style="width: 1.58%"></span></div>
                 <div class="status-foot">
-                    <span>성공률 <strong>98.4%</strong></span>
-                    <span>품절 <strong>56</strong></span>
+                    
+                    <span>성공률 <strong class="rate">100.0%</strong></span>
+                    <span class="formula">성공 ÷ (성공 + 실패)</span>
+                    <span>일반 품절 <strong>34건</strong> (성공에 포함)</span>
+                    
                 </div>
+                
+                
                 
             </section>
 
+            
+            
+            <details class="panel" id="iherbRestrictedPanel">
+                <summary>
+                    <span class="hold-title">판매 제한 <span class="hold-label">22건</span></span>
+                    <span class="hold-totals">
+                        
+                        <span>지역 제한 <b>19</b></span>
+                        
+                        <span>단종 <b>2</b></span>
+                        
+                        <span>출시 예정 <b>1</b></span>
+                        
+                    </span>
+                    <span class="hold-note">판매 제한 상품은 다음 자정 이후 다시 확인합니다.</span>
+                    <span class="hold-toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="hold-rows">
+                    <table class="fail-table restricted-table" aria-label="판매 제한 상품">
+                        <thead>
+                            <tr>
+                                <th scope="col">사유</th>
+                                <th scope="col">상품명</th>
+                                <th scope="col">아이허브 ID</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>Elite DHA Gems, 1,000mg</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 125458</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>호박씨 오일, 1,000mg, 소프트젤</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 755</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>수퍼 효소</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 857</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>SleepThru®, 액상 Phyto-Caps®</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 38862</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>BoneUp, 1,000mg</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 11934</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>목초 사육 콜라겐 펩타이드 + 비타민C 및 비오틴</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 113088</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>가수분해콜라겐 펩타이드, I &amp; III형 및 비타민C</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 77593</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>슈퍼 EPA, EPA &amp; DHA, 젤</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 85477</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>Mimosa Pudica Seed+, 120 Capsules</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 109511</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>멀티 콜라겐 펩타이드 분말, 무맛</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 121631</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>Digest-ALL®</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 4847</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>유청 단백질, 바닐라, 20억 프로바이오틱</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 7017</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">단종</td>
+                                <td class="name-cell"><span>꿀벌 프로폴리스, 1,000mg</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 97396</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>아연 사탕 정제, 야생 베리, 비건 사탕</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 2085</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>리포소말 NMN</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 115318</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>종합비타민 및 미네랄, 메틸B12, 비타민C, L-활성엽산, 바이오-퀘르세틴 함유, 투-어-데이</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 104996</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>Super Immune+ 종합비타민, 비타민C, 비타민D, 베타글루칸 함유, 철분 무함유</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 133131</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>테스토스테론 엘리트</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 113509</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>Standardized Collagen Undenatured Featuring UC-II®, 30 Capsules (40 mg per Capsule)</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 158873</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">단종</td>
+                                <td class="name-cell"><span>Synergy®, Saffron Extract, 60 Capsules (88.5 mg per Capsule)</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 158843</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">출시 예정</td>
+                                <td class="name-cell"><span>PQQ, 40 mg, 120 Capsules</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 161949</td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="reason-cell">지역 제한</td>
+                                <td class="name-cell"><span>Ultimate Gold Joint Care, 60 Tablets</span></td>
+                                <td class="code"><span class="cell-label">아이허브 ID</span> 146848</td>
+                            </tr>
+                            
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+            
             <section class="panel">
                 <div class="panel-head">
                     <h2>최근 30일 신규 상품</h2>
@@ -96,167 +274,6 @@
                 </div>
             </section>
 
-            
-            <section class="panel">
-                <div class="panel-head">
-                    <h2>연속 실패 URL</h2>
-                </div>
-                <table class="fail-table">
-                    <thead>
-                        <tr>
-                            <th>URL</th>
-                            <th class="col-reason">우선순위</th>
-                            <th class="col-count">연속 실패</th>
-                            <th class="col-time">마지막 시도</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/nature-s-way-zinc-lozenges-wild-berry-60-vegan-lozenges/2085" title="https://kr.iherb.com/pr/nature-s-way-zinc-lozenges-wild-berry-60-vegan-lozenges/2085" target="_blank" rel="noopener noreferrer">nature-s-way-zinc-lozenges-wild-berry-60-vegan-lozenges/2085</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 06:16</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/california-gold-nutrition-hydrolyzed-collagen-peptides-type-i-iii-and-vitamin-c-250-tablets/77593" title="https://kr.iherb.com/pr/california-gold-nutrition-hydrolyzed-collagen-peptides-type-i-iii-and-vitamin-c-250-tablets/77593" target="_blank" rel="noopener noreferrer">california-gold-nutrition-hydrolyzed-collagen-peptides-type-i-iii-and-vitamin-c-250-tablets/77593</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 03:37</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/vitacost-synergy-saffron-extract-60-capsules-88-5-mg-per-capsule/158843" title="https://kr.iherb.com/pr/vitacost-synergy-saffron-extract-60-capsules-88-5-mg-per-capsule/158843" target="_blank" rel="noopener noreferrer">vitacost-synergy-saffron-extract-60-capsules-88-5-mg-per-capsule/158843</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 03:07</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/life-extension-testosterone-elite-30-vegetarian-capsules/113509" title="https://kr.iherb.com/pr/life-extension-testosterone-elite-30-vegetarian-capsules/113509" target="_blank" rel="noopener noreferrer">life-extension-testosterone-elite-30-vegetarian-capsules/113509</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 05:16</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/the-vitamin-shoppe-ultimate-gold-joint-care-60-tablets/146848" title="https://kr.iherb.com/pr/the-vitamin-shoppe-ultimate-gold-joint-care-60-tablets/146848" target="_blank" rel="noopener noreferrer">the-vitamin-shoppe-ultimate-gold-joint-care-60-tablets/146848</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 02:57</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/now-foods-pumpkin-seed-oil-500-mg-100-softgels/755" title="https://kr.iherb.com/pr/now-foods-pumpkin-seed-oil-500-mg-100-softgels/755" target="_blank" rel="noopener noreferrer">now-foods-pumpkin-seed-oil-500-mg-100-softgels/755</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 05:36</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/vitacost-standardized-collagen-undenatured-featuring-uc-ii-30-capsules-40-mg-per-capsule/158873" title="https://kr.iherb.com/pr/vitacost-standardized-collagen-undenatured-featuring-uc-ii-30-capsules-40-mg-per-capsule/158873" target="_blank" rel="noopener noreferrer">vitacost-standardized-collagen-undenatured-featuring-uc-ii-30-capsules-40-mg-per-capsule/158873</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 05:47</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/california-gold-nutrition-multivitamin-and-mineral-two-a-day-60-veggie-capsules/104996" title="https://kr.iherb.com/pr/california-gold-nutrition-multivitamin-and-mineral-two-a-day-60-veggie-capsules/104996" target="_blank" rel="noopener noreferrer">california-gold-nutrition-multivitamin-and-mineral-two-a-day-60-veggie-capsules/104996</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 06:16</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/codeage-liposomal-nmn-30-capsules/115318" title="https://kr.iherb.com/pr/codeage-liposomal-nmn-30-capsules/115318" target="_blank" rel="noopener noreferrer">codeage-liposomal-nmn-30-capsules/115318</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 06:06</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/toniiq-pqq-40-mg-120-capsules/161949" title="https://kr.iherb.com/pr/toniiq-pqq-40-mg-120-capsules/161949" target="_blank" rel="noopener noreferrer">toniiq-pqq-40-mg-120-capsules/161949</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 02:07</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/mrm-nutrition-digest-all-100-capsules/4847" title="https://kr.iherb.com/pr/mrm-nutrition-digest-all-100-capsules/4847" target="_blank" rel="noopener noreferrer">mrm-nutrition-digest-all-100-capsules/4847</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 03:37</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/jarrow-formulas-boneup-1-000-mg-240-capsules/11934" title="https://kr.iherb.com/pr/jarrow-formulas-boneup-1-000-mg-240-capsules/11934" target="_blank" rel="noopener noreferrer">jarrow-formulas-boneup-1-000-mg-240-capsules/11934</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 06:47</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/super-nutrition-super-immune-multivitamin-with-vitamin-c-vitamin-d-and-beta-glucan-iron-free-240-veggie-capsules/133131" title="https://kr.iherb.com/pr/super-nutrition-super-immune-multivitamin-with-vitamin-c-vitamin-d-and-beta-glucan-iron-free-240-veggie-capsules/133131" target="_blank" rel="noopener noreferrer">super-nutrition-super-immune-multivitamin-with-vitamin-c-vitamin-d-and-beta-glucan-iron-free-240-veggie-capsules/133131</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 03:46</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/thorne-pre-workout-fruit-punch-flavor-9-2-oz-260-g/85477" title="https://kr.iherb.com/pr/thorne-pre-workout-fruit-punch-flavor-9-2-oz-260-g/85477" target="_blank" rel="noopener noreferrer">thorne-pre-workout-fruit-punch-flavor-9-2-oz-260-g/85477</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 05:16</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/codeage-mimosa-pudica-seed-120-capsules/109511" title="https://kr.iherb.com/pr/codeage-mimosa-pudica-seed-120-capsules/109511" target="_blank" rel="noopener noreferrer">codeage-mimosa-pudica-seed-120-capsules/109511</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 04:17</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/neocell-grassfed-collagen-peptides-vitamin-c-biotin-180-tablets/113088" title="https://kr.iherb.com/pr/neocell-grassfed-collagen-peptides-vitamin-c-biotin-180-tablets/113088" target="_blank" rel="noopener noreferrer">neocell-grassfed-collagen-peptides-vitamin-c-biotin-180-tablets/113088</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 03:37</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/gaia-herbs-sleepthru-60-liquid-phyto-caps/38862" title="https://kr.iherb.com/pr/gaia-herbs-sleepthru-60-liquid-phyto-caps/38862" target="_blank" rel="noopener noreferrer">gaia-herbs-sleepthru-60-liquid-phyto-caps/38862</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 04:57</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/carlson-elite-dha-gems-1-000-mg-30-soft-gels/125458" title="https://kr.iherb.com/pr/carlson-elite-dha-gems-1-000-mg-30-soft-gels/125458" target="_blank" rel="noopener noreferrer">carlson-elite-dha-gems-1-000-mg-30-soft-gels/125458</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 03:57</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/now-foods-super-enzymes-180-capsules/857" title="https://kr.iherb.com/pr/now-foods-super-enzymes-180-capsules/857" target="_blank" rel="noopener noreferrer">now-foods-super-enzymes-180-capsules/857</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 05:36</td>
-                        </tr>
-                        
-                        <tr>
-                            <td class="name-cell"><a href="https://kr.iherb.com/pr/codeage-multi-collagen-peptides-powder-unflavored-10-58-oz-300-g/121631" title="https://kr.iherb.com/pr/codeage-multi-collagen-peptides-powder-unflavored-10-58-oz-300-g/121631" target="_blank" rel="noopener noreferrer">codeage-multi-collagen-peptides-powder-unflavored-10-58-oz-300-g/121631</a></td>
-                            <td class="reason-cell"><span class="cell-label">우선순위</span> 5</td>
-                            <td class="count-cell"><span class="cell-label">연속 실패</span> 2회</td>
-                            <td class="time-cell"><span class="cell-label">마지막 시도</span> 12-26 04:17</td>
-                        </tr>
-                        
-                    </tbody>
-                </table>
-            </section>
-            
         </div>
 
         <div class="tab-panel" role="tabpanel" id="panel-coupang" aria-labelledby="tab-coupang" hidden>
@@ -264,8 +281,11 @@
             <section class="panel">
                 <div class="panel-head">
                     <h2>오늘의 쿠팡 수집</h2>
-                    <span class="panel-meta">마지막 수집 <strong>12-26 09:02</strong></span>
+                    
+                    <span class="panel-meta">마지막 수집 <strong>12-26 15:02</strong></span>
+                    
                 </div>
+                
                 <div class="summary-strip">
                     
                     <div class="cell">
@@ -291,11 +311,15 @@
                 </div>
                 <div class="status-bar" role="img" aria-label="성공 395 · 실패 0 · 대기 0"><span class="seg ok" style="width: 100.00%"></span></div>
                 <div class="status-foot">
+                    
                     <span>성공률 <strong>100.0%</strong></span>
-                    <span>품절 <strong>0</strong></span>
+                    <span>품절 <strong>1</strong></span>
+                    
                     <span>판매자 배송 <strong class="seller">4</strong></span>
                     
                 </div>
+                
+                
                 
             </section>
 
@@ -347,12 +371,12 @@
         </div>
 
         <div class="timestamp">
-            <p class="update-time">마지막 업데이트: 2026-12-26 09:10:54</p>
+            <p class="update-time">마지막 업데이트: 2026-12-26 20:30:50</p>
         </div>
     </div>
 
     <script>
-        window.BLIME_NEW_PRODUCTS_DAILY = [{"date": "2026-11-27", "count": 0}, {"date": "2026-11-28", "count": 3}, {"date": "2026-11-29", "count": 2}, {"date": "2026-11-30", "count": 0}, {"date": "2026-12-01", "count": 5}, {"date": "2026-12-02", "count": 1}, {"date": "2026-12-03", "count": 0}, {"date": "2026-12-04", "count": 0}, {"date": "2026-12-05", "count": 0}, {"date": "2026-12-06", "count": 0}, {"date": "2026-12-07", "count": 0}, {"date": "2026-12-08", "count": 1}, {"date": "2026-12-09", "count": 2}, {"date": "2026-12-10", "count": 0}, {"date": "2026-12-11", "count": 2}, {"date": "2026-12-12", "count": 0}, {"date": "2026-12-13", "count": 0}, {"date": "2026-12-14", "count": 0}, {"date": "2026-12-15", "count": 0}, {"date": "2026-12-16", "count": 1}, {"date": "2026-12-17", "count": 0}, {"date": "2026-12-18", "count": 1}, {"date": "2026-12-19", "count": 0}, {"date": "2026-12-20", "count": 0}, {"date": "2026-12-21", "count": 0}, {"date": "2026-12-22", "count": 1}, {"date": "2026-12-23", "count": 0}, {"date": "2026-12-24", "count": 0}, {"date": "2026-12-25", "count": 3}, {"date": "2026-12-26", "count": 0}];
+        window.BLIME_NEW_PRODUCTS_DAILY = [{"date": "2026-11-27", "count": 0}, {"date": "2026-11-28", "count": 3}, {"date": "2026-11-29", "count": 2}, {"date": "2026-11-30", "count": 0}, {"date": "2026-12-01", "count": 5}, {"date": "2026-12-02", "count": 1}, {"date": "2026-12-03", "count": 0}, {"date": "2026-12-04", "count": 0}, {"date": "2026-12-05", "count": 0}, {"date": "2026-12-06", "count": 0}, {"date": "2026-12-07", "count": 0}, {"date": "2026-12-08", "count": 1}, {"date": "2026-12-09", "count": 2}, {"date": "2026-12-10", "count": 0}, {"date": "2026-12-11", "count": 2}, {"date": "2026-12-12", "count": 0}, {"date": "2026-12-13", "count": 0}, {"date": "2026-12-14", "count": 0}, {"date": "2026-12-15", "count": 0}, {"date": "2026-12-16", "count": 1}, {"date": "2026-12-17", "count": 0}, {"date": "2026-12-18", "count": 1}, {"date": "2026-12-19", "count": 0}, {"date": "2026-12-20", "count": 0}, {"date": "2026-12-21", "count": 0}, {"date": "2026-12-22", "count": 1}, {"date": "2026-12-23", "count": 0}, {"date": "2026-12-24", "count": 0}, {"date": "2026-12-25", "count": 3}, {"date": "2026-12-26", "count": 3}];
     </script>
     
     <script>
