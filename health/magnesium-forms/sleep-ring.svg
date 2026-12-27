@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" width="520" height="420" role="img">
+<title>L-트레온산 마그네슘과 위약을 비교한 수면 반지 기록</title>
+<rect width="520" height="420" fill="#ffffff"/>
+<g font-family="Apple SD Gothic Neo,Malgun Gothic,sans-serif" fill="#162c40">
+<text x="22" y="43" font-size="28" font-weight="700">수면 반지가 기록한 3주</text>
+<text x="22" y="78" font-size="21" fill="#476075">각 38명 · 두 집단의 시간에 따른 변화 비교</text>
+<rect x="16" y="104" width="488" height="134" rx="18" fill="#e3f6f1"/>
+<rect x="16" y="254" width="488" height="134" rx="18" fill="#eef2f7"/>
+<g font-size="21" font-weight="700">
+<text x="40" y="144" fill="#096757">점수로 본 결과</text>
+<text x="40" y="294" fill="#455d76">분 단위로 본 결과</text>
+</g>
+<g font-size="25" font-weight="700">
+<text x="40" y="183">깊은 잠 점수 · 렘수면 점수</text>
+<text x="40" y="333">깊이 잔 시간 · 총수면 시간</text>
+</g>
+<g font-size="21">
+<text x="40" y="217">두 집단의 변화에 차이가 있었습니다.</text>
+<text x="40" y="367">두 집단의 차이가 뚜렷하지 않았습니다.</text>
+</g></g></svg>

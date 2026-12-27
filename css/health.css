@@ -137,6 +137,32 @@
     text-decoration: underline;
 }
 
+/* 사진: 한 단락에 사진만 있으면 figure로 그린다(markdown.py). 설명은 따옴표 안의 글자다. */
+.health-body img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.health-figure {
+    margin: 12px 0 24px;
+}
+
+.health-figure img {
+    width: 100%;
+    border: 1px solid var(--border-color);
+    background: #fff;
+}
+
+.health-figure figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
 /* 표: 좁은 화면에서는 표 안에서만 옆으로 넘긴다(페이지는 넘치지 않는다). */
 .health-table {
     margin: 8px 0 20px;
