@@ -1,780 +1,375 @@
-/* 생체나이 계산기(phenoage.html)만 쓰는 스타일. base.css 다음에 싣는다.
- * 값은 승인된 시안(docs/superpowers/specs/2026-11-03-phenoage-calculator/mock/phenoage.css)이다. 색은 사이트 토큰, 건강 색(--health-ink,
- * --health-wash: 홈의 건강 구역과 같이 써서 base.css에 있다), 아래 이 페이지의 세 토큰만 쓴다.
- * 시안과 다른 점:
- *   - 결과의 뜻 한 줄(.pheno-result-read)이 없다(결정 11).
- *   - 결과 맨 아래 줄(.pheno-result-foot)은 --text-secondary다. 시안의 --text-tertiary는 흰 바탕에서 2.54:1이라 4.5:1에 못 미친다.
- *     칸 이름 옆 영문 약어(.pheno-abbr), 결과 자리 안내(.pheno-placeholder), 막대 눈금(.pheno-bar-scale)도 같은 까닭으로
- *     --text-secondary다(2026-11-05 사용자 결정).
- *   - 스크립트가 꺼지면 단추 위에 한 줄(.pheno-noscript)을 보인다(2026-11-05 사용자 결정).
- *   - 결과(.pheno-result)에 고정 헤더만큼 스크롤 여백을 둔다. 휴대폰에서 결과로 내려갈 때 헤더 밑에 숨지 않는다.
- * 시안에서 겪은 두 가지:
- *   - 전역 section { margin-bottom: 64px }(base.css)는 이 페이지 안에서 0으로 둔다. 사이는 이 파일의 규칙이 정한다.
- *   - 960px 아래의 한 줄 배치는 flex로 쌓는다. grid의 minmax(0, 1fr) 한 칸으로 하면 안내 칸의 줄 높이가 실제보다 크게 잡혀 빈틈이 생겼다.
- */
-
-/* 이 페이지만 쓰는 색: 오류 글자와 바탕, '차이가 아주 큽니다' 안내의 바탕. 라이트가 먼저, 다크가 뒤다. */
-:root,
-[data-theme="light"] {
-    --pheno-danger-ink: #B91C1C;
-    --pheno-danger-wash: rgba(239, 68, 68, 0.08);
-    --pheno-check-wash: rgba(245, 158, 11, 0.12);
-}
-
-[data-theme="dark"] {
-    --pheno-danger-ink: #FCA5A5;
-    --pheno-danger-wash: rgba(239, 68, 68, 0.16);
-    --pheno-check-wash: rgba(245, 158, 11, 0.16);
-}
-
-.pheno-main [hidden] {
-    display: none !important;
-}
-
-/* 전역 section { margin-bottom: 64px }(base.css)를 이 페이지에서는 쓰지 않는다. 사이는 아래 규칙이 정한다. */
-.pheno-main section {
-    margin-bottom: 0;
-}
-
-/* 한글은 낱말 단위로 줄을 바꾼다('/µL이면'이 '/'와 'µL이면'으로 갈리지 않게). 긴 영문·식은 넘치지 않게 끊는다. */
-.pheno-main {
-    background: var(--bg-secondary);
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-}
-
-.pheno-container {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 32px 24px 56px;
-}
-
-.pheno-head {
-    margin-bottom: 24px;
-}
-
-.pheno-eyebrow {
-    margin: 0 0 6px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--health-ink);
-}
-
-.pheno-title {
-    margin: 0;
-    font-size: 32px;
-    line-height: 1.25;
-    font-weight: 800;
-    color: var(--text-primary);
-}
-
-.pheno-lead {
-    margin: 8px 0 0;
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--text-secondary);
-}
-
-.pheno-privacy {
-    display: flex;
-    gap: 8px;
-    align-items: flex-start;
-    margin: 14px 0 0;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: var(--health-wash);
-    color: var(--text-primary);
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.pheno-privacy svg {
-    flex: none;
-    margin-top: 2px;
-    color: var(--health-ink);
-}
-
-.pheno-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 340px;
-    gap: 24px;
-    align-items: start;
-}
-
-.pheno-form {
-    background: var(--bg-primary);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 6px 24px 24px;
-}
-
-.pheno-group {
-    border: 0;
-    margin: 0;
-    padding: 18px 0 18px;
-    border-bottom: 1px solid var(--border-color);
-    min-width: 0;
-}
-
-.pheno-group:last-of-type {
-    border-bottom: 0;
-    padding-bottom: 4px;
-}
-
-.pheno-group legend {
-    float: left;
-    width: 100%;
-    padding: 0;
-    margin: 0 0 12px;
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--text-primary);
-}
-
-.pheno-fields {
-    clear: both;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 20px;
-}
-
-.pheno-field > label:first-child {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-primary);
-}
-
-.pheno-abbr {
-    margin-left: 2px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-secondary);
-}
-
-.pheno-group legend .pheno-abbr {
-    font-size: 13px;
-}
-
-.pheno-input {
-    display: flex;
-    align-items: stretch;
-    height: 46px;
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    background: var(--bg-primary);
-    overflow: hidden;
-}
-
-.pheno-input:focus-within {
-    border-color: var(--health-ink);
-    box-shadow: 0 0 0 3px var(--health-wash);
-}
-
-.pheno-input input {
-    flex: 1;
-    min-width: 0;
-    border: 0;
-    padding: 0 12px;
-    background: transparent;
-    color: var(--text-primary);
-    font-size: 16px;
-    font-variant-numeric: tabular-nums;
-    outline: none;
-}
-
-.pheno-unit {
-    display: flex;
-    align-items: center;
-    padding: 0 12px;
-    border-left: 1px solid var(--border-color);
-    background: var(--bg-secondary);
-    color: var(--text-secondary);
-    font-size: 14px;
-    white-space: nowrap;
-}
-
-.pheno-unit-select {
-    flex: none;
-    border: 0;
-    border-left: 1px solid var(--border-color);
-    border-radius: 0;
-    padding: 0 30px 0 12px;
-    background: var(--bg-secondary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
-    color: var(--text-primary);
-    font-size: 14px;
-    font-family: inherit;
-    -webkit-appearance: none;
-    appearance: none;
-    cursor: pointer;
-}
-
-.pheno-unit-select:invalid,
-.pheno-unit-select.is-empty {
-    color: var(--text-tertiary);
-}
-
-/* 16px보다 작은 글자는 iOS Safari가 칸을 눌렀을 때 화면을 확대한다. CRP 단위는 꼭 골라야 하므로, 손가락 화면((pointer: coarse))이면
-   단위 칸도 입력 칸처럼 16px로 한다(base.css의 헤더 검색창, search.css의 정렬 칸과 같다). 마우스 화면은 시안대로 14px다. */
-@media (pointer: coarse) {
-    .pheno-unit-select {
-        font-size: 16px;
-    }
-}
-
-.pheno-hint {
-    margin: 6px 0 0;
-    font-size: 12.5px;
-    line-height: 1.45;
-    color: var(--text-secondary);
-}
-
-.pheno-check {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 8px;
-    font-size: 13px;
-    color: var(--text-primary);
-    cursor: pointer;
-}
-
-.pheno-check input {
-    width: 16px;
-    height: 16px;
-    margin: 0;
-    accent-color: var(--health-ink);
-}
-
-.pheno-error {
-    margin: 6px 0 0;
-    font-size: 13px;
-    line-height: 1.45;
-    font-weight: 600;
-    color: var(--pheno-danger-ink);
-}
-
-/* 오류가 떠도 도움말은 그대로 둔다('eGFR이 아니라…'가 오류의 실마리다, 11-03 결정 14). */
-.pheno-field.is-error .pheno-input {
-    border-color: var(--danger-color);
-}
-
-.pheno-summary {
-    margin: 16px 0 0;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: var(--pheno-danger-wash);
-    color: var(--pheno-danger-ink);
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.5;
-}
-
-/* 스크립트가 꺼진 방문자에게만 보이는 단추 위 한 줄(<noscript>) */
-.pheno-noscript {
-    margin: 16px 0 0;
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--text-primary);
-}
-
-.pheno-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 18px;
-}
-
-.pheno-actions button {
-    min-height: 48px;
-    border-radius: 12px;
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.pheno-submit {
-    padding: 0 28px;
-    border: 0;
-    background: var(--primary-color);
-    color: #fff;
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.pheno-submit:hover {
-    background: var(--primary-dark);
-}
-
-.pheno-example {
-    padding: 0 16px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.pheno-clear {
-    padding: 0 12px;
-    border: 0;
-    background: transparent;
-    color: var(--text-secondary);
-    font-size: 15px;
-    font-weight: 600;
-}
-
-/* sticky가 화면을 따라가는 것은 base.css의 가로 넘침 막기(html, body { overflow-x: clip })가 스크롤 상자를 만들지 않아서다.
- * clip을 모르는 브라우저(Safari 15 이하)는 hidden을 써 body가 스크롤 상자가 되므로, 오른쪽 칸이 붙지 않고 함께 스크롤된다. */
-.pheno-side {
-    position: sticky;
-    top: calc(var(--header-height) + 16px);
-    display: grid;
-    gap: 16px;
-}
-
-.pheno-guide {
-    padding: 18px 20px;
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    background: var(--bg-primary);
-}
-
-.pheno-guide h2 {
-    margin: 0 0 6px;
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--text-primary);
-}
-
-.pheno-guide p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--text-secondary);
-}
-
-.pheno-guide b {
-    color: var(--text-primary);
-}
-
-.pheno-placeholder {
-    padding: 28px 20px;
-    border: 1.5px dashed var(--border-color);
-    border-radius: 16px;
-    color: var(--text-secondary);
-    font-size: 14px;
-    line-height: 1.6;
-    text-align: center;
-}
-
-.pheno-result {
-    order: -1;
-    padding: 20px;
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    background: var(--bg-primary);
-    box-shadow: var(--shadow-sm);
-    scroll-margin-top: calc(var(--header-height) + 16px);
-}
-
-.pheno-result-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-secondary);
-}
-
-.pheno-tag {
-    padding: 1px 8px;
-    border-radius: 999px;
-    background: var(--bg-tertiary);
-    color: var(--text-secondary);
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.pheno-result-age {
-    display: flex;
-    align-items: baseline;
-    gap: 4px;
-    margin: 4px 0 0;
-    color: var(--health-ink);
-}
-
-.pheno-result-age strong {
-    font-size: 52px;
-    line-height: 1.1;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-}
-
-.pheno-result-age span {
-    font-size: 20px;
-    font-weight: 700;
-}
-
-.pheno-result-diff {
-    margin: 6px 0 0;
-    font-size: 16px;
-    color: var(--text-primary);
-}
-
-.pheno-result-diff b {
-    font-weight: 800;
-}
-
-.pheno-result-note {
-    margin: 10px 0 0;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: var(--bg-secondary);
-    color: var(--text-primary);
-    font-size: 13px;
-    line-height: 1.55;
-}
-
-.pheno-result-note.is-check {
-    background: var(--pheno-check-wash);
-}
-
-.pheno-result-foot {
-    margin: 12px 0 0;
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: var(--text-secondary);
-}
-
-.pheno-result.is-stale .pheno-result-age,
-.pheno-result.is-stale .pheno-result-diff,
-.pheno-result.is-stale .pheno-bar {
-    opacity: 0.35;
-}
-
-.pheno-stale {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 12px;
-    padding: 8px 8px 8px 12px;
-    border-radius: 10px;
-    background: var(--bg-secondary);
-    font-size: 14px;
-    color: var(--text-primary);
-}
-
-.pheno-recalc {
-    padding: 8px 14px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--primary-color);
-    color: #fff;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-/* 나이 막대(결정 3의 B안). 막대와 점, 눈금은 스크립트가 그린다. */
-.pheno-bar {
-    margin: 4px 0 0;
-}
-
-.pheno-bar-track {
-    position: relative;
-    height: 8px;
-    margin: 34px 6px 30px;
-    border-radius: 999px;
-    background: var(--bg-tertiary);
-}
-
-.pheno-bar-span {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    border-radius: 999px;
-    background: var(--health-wash);
-    outline: 1px solid var(--health-ink);
-    outline-offset: -1px;
-    opacity: 0.6;
-}
-
-.pheno-bar-mark {
-    position: absolute;
-    top: 50%;
-    width: 16px;
-    height: 16px;
-    border: 3px solid var(--bg-primary);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-}
-
-.pheno-bar-mark.is-pheno {
-    background: var(--health-ink);
-}
-
-.pheno-bar-mark.is-age {
-    background: var(--text-tertiary);
-}
-
-.pheno-bar-mark span {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.pheno-bar-mark.is-pheno span {
-    bottom: 18px;
-    color: var(--health-ink);
-}
-
-.pheno-bar-mark.is-age span {
-    top: 18px;
-    color: var(--text-secondary);
-}
-
-.pheno-bar-mark.is-start span {
-    left: -6px;
-    transform: none;
-}
-
-.pheno-bar-mark.is-end span {
-    left: auto;
-    right: -6px;
-    transform: none;
-}
-
-.pheno-bar-scale {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: var(--text-secondary);
-}
-
-.pheno-about {
-    margin-top: 40px;
-}
-
-.pheno-about > h2 {
-    margin: 0 0 14px;
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--text-primary);
-}
-
-.pheno-about-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    margin-bottom: 14px;
-}
-
-.pheno-about-grid article {
-    padding: 16px 18px;
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    background: var(--bg-primary);
-}
-
-.pheno-about-grid h3 {
-    margin: 0 0 6px;
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--text-primary);
-}
-
-.pheno-about-grid p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--text-secondary);
-}
-
-.pheno-more {
-    margin-top: 10px;
-    padding: 0 18px;
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    background: var(--bg-primary);
-}
-
-.pheno-more summary {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 0;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text-primary);
-    list-style: none;
-    cursor: pointer;
-}
-
-.pheno-more summary::-webkit-details-marker {
-    display: none;
-}
-
-.pheno-more summary::after {
-    content: "+";
-    color: var(--text-tertiary);
-    font-weight: 600;
-}
-
-.pheno-more[open] summary::after {
-    content: "−";
-}
-
-.pheno-more ul,
-.pheno-more p {
-    margin: 0 0 14px;
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--text-secondary);
-}
-
-.pheno-more ul {
-    padding-left: 18px;
-}
-
-.pheno-more li + li {
-    margin-top: 6px;
-}
-
-.pheno-table {
-    width: 100%;
-    margin: 0 0 12px;
-    border-collapse: collapse;
-    font-size: 13.5px;
-    color: var(--text-secondary);
-}
-
-.pheno-table th,
-.pheno-table td {
-    padding: 8px 6px;
-    border-bottom: 1px solid var(--border-color);
-    text-align: left;
-    vertical-align: top;
-}
-
-.pheno-table th {
-    color: var(--text-primary);
-    font-weight: 700;
-}
-
-.pheno-more .pheno-formula {
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: var(--bg-secondary);
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-}
-
-@media (max-width: 959px) {
-    /* 한 줄일 때는 flex로 쌓는다(grid의 minmax(0, 1fr) 한 칸은 안내 칸의 줄 높이를 실제보다 크게 잡아 빈틈이 생겼다). */
-    .pheno-layout {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 16px;
-    }
-
-    .pheno-side {
-        display: contents;
-    }
-
-    .pheno-guide {
-        order: -1;
-    }
-
-    .pheno-form {
-        order: 0;
-    }
-
-    .pheno-result {
-        order: 1;
-    }
-
-    .pheno-placeholder {
-        display: none;
-    }
-}
-
-@media (max-width: 768px) {
-    .pheno-container {
-        padding: 20px 16px 40px;
-    }
-
-    .pheno-title {
-        font-size: 26px;
-    }
-
-    .pheno-lead {
-        font-size: 15px;
-    }
-
-    .pheno-guide {
-        padding: 14px 16px;
-        border-radius: 14px;
-    }
-
-    .pheno-form {
-        padding: 2px 16px 18px;
-        border-radius: 14px;
-    }
-
-    .pheno-fields {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 14px;
-    }
-
-    .pheno-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .pheno-submit {
-        grid-column: 1 / -1;
-    }
-
-    .pheno-result {
-        border-radius: 14px;
-    }
-
-    .pheno-result-age strong {
-        font-size: 46px;
-    }
-
-    .pheno-about {
-        margin-top: 32px;
-    }
-
-    .pheno-about > h2 {
-        font-size: 20px;
-    }
-
-    .pheno-about-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 10px;
-    }
-}
-
-/* 관련 글: 계산기와 관련 있다고 표시한 건강 글(건강 글 설계 '계산기의 관련 글'). 글 카드(.health-list, .health-post-card)는 base.css의
- * 공용 부품이고 여기는 구역의 자리만 정한다. 값은 승인된 3차 시안(docs/superpowers/specs/2026-11-07-supplement-research-blog/mock/health.css)이다. */
-.pheno-related {
-    margin: 40px 0 0;
-}
-
-.pheno-related h2 {
-    margin: 0 0 12px;
-    font-size: 20px;
-}
+/* Approved royal-blue calculator and share card. */
+.bio-lab{max-width:1184px;padding:12px 24px 50px;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.bio-lab :is(fieldset,section){border:none;margin:0;min-width:0}
+.bio-return,.bio-lab button,.bio-lab h1,.bio-lab-tools,.bio-topline,.bio-progress,.bio-row-title,.bio-hint,.bio-report-title,.bio-hd-top,.bio-hd-top h3,.bio-after{display:flex;align-items:center}
+.bio-return{display:inline-flex;min-height:42px;text-decoration:none;color:var(--bio-muted);font-size:14px;font-weight:600;gap:6px}
+.bio-return:hover{text-decoration:underline}
+.bio-lab h1{gap:12px;font-size:32px;line-height:1.25;letter-spacing:-.037em;font-weight:800;width:fit-content;flex-wrap:wrap}
+.bio-demo-tag,#bio-badge{display:inline-block;font-size:13px;background:var(--bio-health-wash);color:var(--bio-highlight);border-radius:20px;font-weight:700;letter-spacing:0;line-height:1.5;padding:3px 10px}
+.bio-summary{font-size:16px;text-wrap:pretty;color:var(--bio-muted);margin-top:6px}
+.bio-topline{justify-content:space-between;gap:18px;flex-wrap:wrap;margin:12px 0 20px}
+.bio-lab-tools,.bio-after{gap:8px;flex-wrap:wrap}
+.bio-lab button{border-radius:11px;min-height:44px;justify-content:center;padding:8px 16px;gap:7px;font-size:15px;font-weight:700;line-height:1.4;transition:background .16s ease}
+.bio-soft{background:var(--bio-health-wash);color:var(--bio-highlight);border:1px solid var(--bio-health-ink)}
+.bio-plain{background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--bio-faint)}
+.bio-lab :is(.bio-plain,.bio-soft):hover{background:var(--bg-tertiary)}
+.bio-lab button:active{transform:translateY(1px)}
+.bio-lab .bio-primary{color:white;background:#285cf5;width:100%;font-size:16px;min-height:50px;gap:10px}
+.bio-lab .bio-primary:hover{background:#1d4cda}
+
+
+.bio-note,.bio-hint{align-items:flex-start;gap:9px;color:var(--bio-muted);font-size:14px;line-height:1.6}
+.bio-note svg,.bio-hint svg{margin-top:2px;flex-shrink:0}
+.bio-lab-layout{display:grid;align-items:start;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr);gap:22px}
+#bio-dataForm,#bio-result,.bio-info{background:var(--bg-primary);border:1px solid var(--border-color);box-shadow:var(--shadow-sm);border-radius:18px;min-width:0}
+#bio-dataForm,.bio-metrics{padding:24px}
+.bio-row-title,.bio-report-title,.bio-hd-top{justify-content:space-between;gap:8px}
+.bio-lab h2{font-size:20px;line-height:1.4;letter-spacing:-.025em;color:inherit}
+.bio-progress{gap:10px;font-size:14px;color:var(--bio-muted);white-space:nowrap}
+.bio-progress b{color:var(--bio-highlight)}
+ .bio-lab progress{width:86px;height:7px;appearance:none;border:0;background:var(--bg-tertiary);border-radius:12px;color:var(--bio-health-ink)}
+ .bio-lab progress::-webkit-progress-bar{background:var(--bg-tertiary);border-radius:12px}
+ .bio-lab progress::-webkit-progress-value{background:var(--bio-health-ink);border-radius:12px}
+ .bio-lab progress::-moz-progress-bar{background:var(--bio-health-ink);border-radius:12px}
+.bio-profile,.bio-grid-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;margin-top:16px}
+.bio-grid-inputs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bio-datum,#bio-sex{display:flex;flex-direction:column;min-width:0;align-self:start}
+.bio-labs{border-top:1px solid var(--border-color);margin:22px 0 0;padding-top:21px}
+.bio-labs h2 span{font-size:14px;margin-left:4px;font-weight:600;color:var(--bio-muted)}
+.bio-compound,.bio-sex-options{background:var(--bg-primary);display:flex;border:1px solid var(--bio-faint);border-radius:10px;min-height:46px;align-items:center;min-width:0;width:100%}
+.bio-compound:focus-within{outline:3px solid var(--bio-ring);outline-offset:2px}
+.bio-lab .bio-compound input,.bio-compound select{background:transparent;border:none;min-width:0;min-height:44px;line-height:1.4;outline:none;font:inherit;color:var(--text-primary)}
+.bio-lab .bio-compound input{padding:6px 5px 6px 12px;flex:1 1 0;width:0;font-size:16px}
+.bio-lab input::placeholder{opacity:1;color:var(--bio-muted);font-size:14px}
+.bio-compound .bio-unit,.bio-compound select{font-size:13px;line-height:1.4;color:var(--bio-muted);font-weight:500;flex:none;margin-right:7px}
+.bio-compound select{padding:0 1px;margin-right:5px;max-width:62%;background-color:var(--bg-primary);border-radius:8px}
+.bio-compound select:focus-visible{color:var(--text-primary);text-decoration:underline;text-underline-offset:3px;background:var(--bio-health-wash);outline:2px solid var(--bio-ring);outline-offset:-3px}
+.bio-compound .bio-unit{margin-right:12px}
+.bio-sex-options label+label{border-left:1px solid var(--border-color)}.bio-sex-options label{position:relative;flex:1;cursor:pointer;display:block}
+.bio-sex-options input{width:100%;height:100%;position:absolute;opacity:0;cursor:pointer}
+.bio-sex-options span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;font-size:15px;font-weight:600;color:var(--bio-muted)}
+.bio-sex-options input:checked+span{color:var(--bio-highlight);background:var(--bio-health-wash);box-shadow:0 0 0 2px var(--bio-health-ink) inset}
+.bio-sex-options input:checked+span::before{content:"✓";margin-right:4px}
+.bio-sex-options input:focus-visible+span{outline:3px solid var(--bio-ring);outline-offset:3px}
+.bio-sex-options label:hover span{background-color:var(--bg-secondary)}
+.bio-hint{font-size:13px;margin:18px 0 16px;gap:6px}
+.bio-invalid :is(.bio-compound,.bio-sex-options){border-color:var(--bio-danger);box-shadow:0 0 0 1px var(--bio-danger)}
+.bio-wrong{color:var(--bio-danger);font-size:13px;font-weight:600;line-height:1.5;margin:5px 0 0}
+.bio-err,.bio-sampled{padding:10px 12px;border-radius:9px;font-size:14px;line-height:1.5;margin-bottom:14px;font-weight:600}
+.bio-err{background:var(--bio-danger-wash);color:var(--bio-danger)}
+.bio-sampled{background:var(--bio-health-wash);color:var(--bio-ink)}
+.bio-result-stack{min-width:0}
+#bio-result{overflow:hidden}
+.bio-report-cover{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(102deg,#052e38,#07585f);color:#fff;padding:22px 24px}
+.bio-report-title{justify-content:flex-start;gap:10px}
+#bio-badge{background:#bbfff0;color:#064941;font-size:12px}
+#bio-caption{font-size:14px;line-height:1.5;color:#d9f9f5;margin-top:6px;max-width:85%}
+.bio-orbit{position:absolute;width:174px;right:-56px;bottom:-46px;z-index:-1;opacity:.84}
+.bio-lab h3{font-size:16px;line-height:1.45;letter-spacing:-.01em}
+.bio-hd p,.bio-info p,.bio-disclaimer{color:var(--bio-muted);font-size:14px;line-height:1.6;margin-top:8px}
+.bio-disclaimer{font-size:13px;background:var(--bg-secondary);padding:12px;border-radius:10px;margin-top:16px}
+.bio-info{padding:14px 20px;margin-top:14px;border-radius:13px}
+.bio-info summary{font-weight:650;font-size:15px;cursor:pointer;line-height:1.6}
+.bio-info summary::marker{color:var(--bio-highlight)}
+#bio-result:not(.bio-ready) .bio-done{display:none}
+.bio-after{margin-top:18px}
+.bio-after button{flex:1}
+.bio-bottom{margin-top:10px}
+#bio-reportTitle:focus-visible{outline-color:#b0ffea}.bio-lab .bio-summary{text-wrap:balance}
+@media(max-width:1030px){.bio-grid-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.bio-grid-inputs .bio-datum:last-child{grid-column:1/-1}.bio-lab-layout{gap:16px}.bio-metrics,#bio-dataForm{padding:20px}}
+@media(max-width:870px){
+.bio-lab{max-width:680px}
+.bio-lab-layout{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+}
+@media(max-width:768px){
+.bio-lab{padding:5px 16px 24px}
+.bio-lab h1{font-size:25px;gap:8px}
+.bio-lab h2{font-size:18px}
+.bio-topline{gap:14px;margin:7px 0 12px}
+.bio-summary{font-size:15px}
+.bio-demo-tag{font-size:12px}
+.bio-lab-tools{width:100%}
+.bio-lab-tools button{flex:1 1 auto}
+.bio-lab-layout{gap:16px}
+.bio-metrics,#bio-dataForm{padding:18px 15px}
+.bio-report-cover{padding:19px 16px}
+#bio-caption{font-size:13px}
+.bio-orbit{width:153px;right:-64px}
+.bio-lab button{font-size:14px}
+.bio-grid-inputs,.bio-profile{gap:14px 10px}
+.bio-labs{margin-top:18px;padding-top:17px}
+.bio-progress{gap:7px}
+ .bio-lab progress{width:65px}
+.bio-lab .bio-compound input{padding-left:8px;padding-right:2px}
+.bio-lab .bio-compound select{margin-right:3px;padding:0;font-size:12px}
+.bio-lab .bio-compound input::placeholder{font-size:13px}
+.bio-hd p{font-size:13px;line-height:1.6}
+.bio-hint{margin-top:14px}
+}
+@media(max-width:349px){.bio-profile,.bio-grid-inputs,.bio-pair{grid-template-columns:1fr}.bio-lab-tools button,.bio-after button{padding:7px}.bio-progress progress{width:43px}}
+@media(forced-colors:active){.bio-sex-options input{position:static;width:1em;height:1em;opacity:1}.bio-sex-options label{display:flex;align-items:center;gap:4px;justify-content:center}.bio-compound,.bio-lab button,.bio-sex-options{border:1px solid ButtonText}.bio-orbit{display:none}#bio-reportTitle:focus-visible{outline-color:Highlight}}
+/* 결과 · 두 생체나이와 실제 나이에 같은 눈금을 적용한다. */
+:is(.bio-lab,#bio-share-dialog) {
+ --bio-kdm-ink:#214ed8; --bio-kdm-track:#285cf5; --bio-kdm-pale:#edf3ff;
+ --bio-pheno-ink:#007568; --bio-pheno-track:#008977; --bio-pheno-pale:#e4f8f4;
+ --bio-hd-ink:#7143c9; --bio-chart-bg:#f6f8fc; --bio-track:#e2e8f3;
+ --bio-axis:#566680; --bio-marker:#697893; --bio-chart-ink:#42516b; --bio-chart-edge:#dce3ef;
+}
+[data-theme=dark] :is(.bio-lab,#bio-share-dialog) {
+ --bio-kdm-ink:#a4c3ff; --bio-kdm-track:#82afff; --bio-kdm-pale:#1b345b;
+ --bio-pheno-ink:#68ecd4; --bio-pheno-track:#53e1c3; --bio-pheno-pale:#123e41;
+ --bio-hd-ink:#caafff; --bio-chart-bg:#1b273a; --bio-track:#394a61;
+ --bio-axis:#bfcee4; --bio-marker:#c6d5ec; --bio-chart-ink:#d3ddef; --bio-chart-edge:#3a4a62;
+}
+#bio-dataForm .bio-privacy {
+ display:flex; justify-content:center; align-items:flex-start; gap:6px;
+ margin:12px auto 0; color:var(--bio-muted); font-size:13px; line-height:1.55;
+}
+.bio-privacy svg {margin-top:2px;flex:none;color:var(--bio-highlight)}
+.bio-privacy span {text-wrap:balance}
+.bio-disclaimer {text-align:center;text-wrap:balance}
+#bio-result {container-type:inline-size}
+#bio-result .bio-report-title {flex-wrap:wrap;gap:8px}
+#bio-result.bio-ready .bio-report-cover {padding-block:17px}
+#bio-share {
+ background:white; color:#065e58; border-radius:10px; padding:9px 14px;
+ gap:6px; font-size:14px; font-weight:700; margin-left:auto; box-shadow:0 3px 8px #032a3c30
+}
+#bio-share:hover {background:#dcfffa}
+#bio-share:focus-visible,#bio-sharedTitle:focus-visible {outline-color:#b0ffea}
+#bio-result.bio-ready .bio-orbit {opacity:.54}
+.bio-kdm {--bio-method:var(--bio-kdm-ink);--bio-bar:var(--bio-kdm-track);--bio-pale:var(--bio-kdm-pale)}
+.bio-pheno {--bio-method:var(--bio-pheno-ink);--bio-bar:var(--bio-pheno-track);--bio-pale:var(--bio-pheno-pale)}
+.bio-hd {--bio-method:var(--bio-hd-ink)}
+.bio-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.bio-metric + .bio-metric {border-left:1px solid var(--border-color);padding-left:20px}
+.bio-metric h3,.bio-hd-top h3 {display:flex;align-items:center;font-size:18px;line-height:1.35;letter-spacing:-.025em;gap:7px}
+.bio-metric h3 svg,.bio-hd-top h3 svg {flex:none;width:22px;height:22px;color:var(--bio-method)}
+.bio-metric > span,.bio-hd-top h3 span,.bio-metric small {font-size:14px;color:var(--bio-muted);font-weight:500}
+.bio-metric > span {display:block;margin:4px 0 0}
+.bio-metric p {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px;line-height:1.1;font-weight:620;font-size:17px;margin-top:10px}
+.bio-metric strong {font-size:36px;font-weight:750;letter-spacing:-.045em}
+.bio-metric small {margin-left:5px;padding:5px 7px;font-weight:650;white-space:nowrap;border-radius:7px;align-self:center;color:var(--bio-method);background:var(--bio-pale)}
+.bio-chart {background:var(--bio-chart-bg);border-radius:14px;margin:23px 0 21px;padding:17px 20px 15px}
+.bio-chart-heading {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.bio-chart-heading h3 {font-weight:680;font-size:16px;line-height:1.55}
+.bio-chart-heading span {font-size:14px;color:var(--bio-axis);font-weight:500}
+.bio-chart-heading b {font-weight:600}
+.bio-chart-heading span::before {content:"";display:inline-block;height:13px;margin-right:6px;border-left:2px dashed var(--bio-marker);vertical-align:-2px}
+.bio-chart-grid {display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;margin:17px 9px 0 0}
+.bio-row-labels,.bio-plot {display:grid;grid-template-rows:repeat(2,22px);align-items:center;row-gap:10px;position:relative;font-size:14px;font-weight:570;color:var(--bio-chart-ink)}
+.bio-track {background:var(--bio-track);border-radius:20px;height:8px}
+.bio-track i {display:block;position:relative;height:100%;border-radius:20px;background:var(--bio-bar)}
+.bio-track i::after {
+ content:"";position:absolute;right:0;top:50%;transform:translate(50%,-50%);
+ height:12px;width:12px;border-radius:50%;background:var(--bio-bar);border:2px solid var(--bg-primary);
+ box-shadow:0 1px 4px #0d225022;z-index:1
+}
+#bio-age-line {position:absolute;top:-2px;height:58px;border-left:2px dashed var(--bio-marker);transform:translateX(-1px)}
+.bio-ticks {display:flex;justify-content:space-between;font-size:13px;font-weight:500;color:var(--bio-axis);font-variant-numeric:tabular-nums;line-height:20px}
+.bio-ticks span {display:flex;justify-content:center;width:0;white-space:nowrap}
+#bio-age-gap {margin-top:13px;border-top:1px solid var(--bio-chart-edge);padding-top:12px;text-align:center;font-size:15px;color:var(--bio-chart-ink);font-weight:520;line-height:1.55;letter-spacing:-.02em;text-wrap:balance}
+#bio-result:not(.bio-ready) .bio-hd {padding-top:18px;margin-top:20px;border-top:1px solid var(--border-color)}
+.bio-hd-top h3 span {font-weight:600;font-size:15px}
+.bio-hd-top strong {font-size:30px;color:var(--bio-hd-ink);letter-spacing:-.04em;line-height:1.15}
+.bio-hd p {margin-top:5px}
+#bio-hd-comparison {font-weight:610;font-size:14px;color:var(--bio-hd-ink);margin-top:4px}
+@container (max-width:451px) {
+ .bio-metric + .bio-metric {padding-left:14px}
+ .bio-metric strong {font-size:32px}
+ .bio-metric small {font-size:13px;margin-left:3px;padding:4px 5px}
+ .bio-chart {padding:15px 14px}
+}
+@container (max-width:390px) {
+ #bio-result.bio-ready .bio-report-cover {padding-block:13px}
+ #bio-share {padding:8px 11px}
+ #bio-result .bio-report-title {gap:6px}
+ #bio-badge {padding-inline:8px}
+ .bio-metric + .bio-metric {padding-left:9px}
+ .bio-metric h3,.bio-hd-top h3 {font-size:16px;gap:6px}
+ .bio-metric h3 svg,.bio-hd-top h3 svg {height:20px;width:20px}
+ .bio-metric > span {font-size:13px}
+ .bio-metric p {font-size:15px;gap:2px}
+ .bio-metric strong {font-size:28px}
+ .bio-metric small {padding:4px}
+ .bio-chart {padding:14px 12px;margin:19px 0}
+ .bio-chart-grid {gap:10px;margin-right:7px}
+ .bio-row-labels,.bio-chart-heading span {font-size:13px}
+ #bio-age-gap {font-size:13.5px;letter-spacing:-.025em}
+ .bio-ticks {font-size:12px}
+ .bio-hd-top strong {font-size:28px}
+}
+@container (max-width:319px) {
+ .bio-pair {grid-template-columns:1fr;row-gap:15px}
+ .bio-metric + .bio-metric {padding-left:0;border-left:0}
+ #bio-result .bio-report-title h2 {font-size:16px}
+ #bio-share {padding-inline:8px}
+ #bio-badge {font-size:11px}
+}
+@media (forced-colors:active) {
+ .bio-track {border:1px solid GrayText}
+ .bio-track i,.bio-track i::after {forced-color-adjust:none;background:Highlight;border-color:Canvas}
+ #bio-age-line,.bio-chart-heading span::before {border-color:CanvasText}
+ #bio-share:focus-visible,#bio-sharedTitle:focus-visible {outline-color:Highlight}
+}
+/* 공유 확인은 넓은 화면에서 중앙, 모바일에서 하단에 표시한다. */
+html:has(#bio-share-dialog[open]) {overflow-y:hidden}
+#bio-share-dialog {
+ position:fixed;inset:0;margin:auto;width:min(92%,420px);max-width:none;max-height:90vh;max-height:90dvh;
+ padding:24px;overflow:auto;overscroll-behavior:contain;background:var(--bg-primary);color:var(--text-primary);
+ border:0;border-radius:19px;box-shadow:0 14px 50px #18274136;word-break:keep-all;
+ font:inherit;font-variant-numeric:tabular-nums;line-height:1.55;letter-spacing:-.02em;overflow-wrap:anywhere
+}
+#bio-share-dialog::backdrop {background:#11234859;backdrop-filter:blur(3px)}
+[data-theme=dark] #bio-share-dialog::backdrop {background:#030912a6}
+.bio-share-heading {display:flex;align-items:center;justify-content:space-between;gap:8px}
+#bio-share-title {font-size:20px;letter-spacing:-.035em}
+#bio-share-close {
+ color:var(--bio-muted);display:grid;place-items:center;height:44px;width:44px;
+ margin:-4px -4px -4px 0;flex:none;border-radius:50%;background:var(--bg-tertiary);background-clip:padding-box;border:4px solid transparent
+}
+#bio-share-close:hover {color:var(--bio-highlight);background-color:var(--bio-health-wash)}
+#bio-share-dialog p {font-size:15.5px;color:var(--bio-muted);margin-top:11px}
+.bio-share-summary {
+ background:var(--bio-chart-bg);padding:17px 6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ border-radius:12px;margin:20px 0 14px;text-align:center
+}
+.bio-share-summary strong {display:block;color:var(--text-primary);font-size:21px;font-weight:700;letter-spacing:-.035em}
+.bio-share-summary div {font-size:14px;color:var(--bio-method);font-weight:640}
+.bio-share-summary div+div {border-left:1px solid var(--bio-chart-edge)}
+#bio-share-notice strong {color:var(--text-primary);font-weight:650}
+#bio-share-dialog .bio-actions {display:flex;gap:10px;margin-top:20px}
+#bio-share-dialog .bio-actions button {
+ display:flex;align-items:center;justify-content:center;min-height:46px;flex:1;gap:7px;padding:8px 4px;
+ font-size:15px;font-weight:650;border-radius:10px;border:1px solid var(--bio-faint);color:var(--bio-highlight);background:var(--bg-primary)
+}
+#bio-share-dialog .bio-actions #bio-copy-link:hover {background:var(--bio-health-wash);border-color:var(--bio-highlight)}
+#bio-share-dialog .bio-actions #bio-share-native {background:#086f65;color:white;border-color:transparent}
+#bio-share-dialog .bio-actions #bio-share-native:hover {background:#06574f}
+
+
+#bio-share-dialog .bio-actions button:active {transform:translateY(1px)}
+#bio-share-dialog #bio-share-status {color:var(--bio-highlight);font-size:14px;font-weight:600}
+#bio-share-status:empty {display:none}
+#bio-share-dialog #bio-share-status.bio-fallback {color:var(--bio-danger)}
+#bio-manual-link {
+ width:100%;min-height:44px;min-width:0;padding:9px;border:1px solid var(--bio-faint);border-radius:8px;
+ margin-top:9px;font-size:16px;background:var(--bg-primary);color:var(--text-primary)
+}
+@media(max-width:540px) {
+ #bio-share-dialog {width:100%;max-width:100%;margin:auto auto 0;border-radius:20px 20px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+ #bio-share-dialog .bio-actions {gap:8px}
+ #bio-share-dialog .bio-actions button {font-size:14px}
+}
+@media(max-width:359px) {
+ #bio-share-dialog .bio-share-summary div {font-size:13px}
+ #bio-share-dialog .bio-share-summary strong {font-size:19px}
+}
+/* 받은 카드도 보낸 사람이 확인한 수치와 그래프를 그대로 사용한다. */
+body:not([data-page=phenoage-card]) .bio-received-only,
+body[data-page=phenoage-card] :is(.header,.footer,.mobile-bottom-nav,.bio-report-title,#bio-caption,.bio-lab > .bio-return,.bio-topline,#bio-dataForm,.bio-after,.bio-disclaimer,.bio-info,.bio-bottom) {display:none}
+body[data-page=phenoage-card] {padding-bottom:0;min-height:100vh;min-height:100dvh;background:linear-gradient(120deg,var(--bg-secondary),var(--bio-health-wash))}
+body[data-page=phenoage-card] #bio-calculator {
+ display:grid;place-content:center;grid-template-columns:minmax(0,510px);
+ margin:auto;max-width:none;padding:20px 4%;min-height:calc(100vh - 47px);min-height:calc(100dvh - 47px)
+}
+body[data-page=phenoage-card] .bio-lab-layout {display:block;min-width:0}
+body[data-page=phenoage-card] #bio-result {box-shadow:0 20px 60px var(--bio-card-shadow)}
+body[data-page=phenoage-card] #bio-result .bio-report-cover {padding-block:21px}
+#bio-sharedTitle {font-size:23px;line-height:1.35;gap:8px}
+#bio-sharedTitle .bio-demo-tag {background:#bbfff0;color:#064941;font-size:12px}
+.bio-shared-kicker {font-size:14px;font-weight:600;color:#d9f9f5;margin-bottom:5px}
+body[data-page=phenoage-card] .bio-metrics {padding-block:21px}
+body[data-page=phenoage-card] .bio-chart {margin-block:19px}
+.bio-invitation {text-align:center}
+.bio-invitation .bio-primary {
+ text-decoration:none;display:flex;align-items:center;justify-content:center;
+ font-weight:700;margin:20px 0 10px;border-radius:11px;padding:10px
+}
+.bio-invitation p,#bio-link-error {margin-top:6px;color:var(--bio-muted);font-size:13px;line-height:1.55;text-wrap:balance}
+.bio-invitation p:first-of-type {font-size:14px}
+#bio-link-error {font-size:16px;color:var(--bio-danger);text-align:center;margin-top:4px}
+@media(max-width:540px) {
+ body[data-page=phenoage-card] #bio-calculator {padding:12px 3%}
+ body[data-page=phenoage-card] #bio-result .bio-report-cover {padding-block:17px}
+ body[data-page=phenoage-card] .bio-metrics {padding-block:18px}
+}
+@media(forced-colors:active) {
+ #bio-share-dialog,.bio-invitation .bio-primary {border:1px solid ButtonText}
+ #bio-share-dialog::backdrop {background:Canvas;opacity:.8}
+}
+.bio-datum label,#bio-sex legend{display:block;font-size:14px;font-weight:650;margin-bottom:6px}
+
+:is(.bio-lab,#bio-share-dialog) {
+  --bio-button:#285cf5; --bio-button-hover:#1d4cda; --bio-button-press:#153cb6;
+  --bio-health-ink:var(--bio-button); --bio-health-wash:#edf3ff; --bio-highlight:#214edd;
+  --bio-ink:#203d76; --bio-ring:#204bd7; --bio-muted:#54637c; --bio-faint:#7c8ba5;
+  --bio-paper:#f5f7fb; --bio-heading:#162139; --bio-edge:#e3e8f1; --bio-wash-hover:#dfeaff;
+  --bio-cover:radial-gradient(ellipse at 85% 130%,#3c88ff,transparent 58%),linear-gradient(110deg,#204bd7,#295cf4 57%,#5f6bf9);
+  --bio-on-cover:#fff; --bio-cover-note:#fff;
+  --bio-cover-ring:#fff;
+  --bio-pill:#1536aa55; --bio-pill-fg:#fff; --bio-pill-edge:#ffffff65;
+  --bio-action-bg:#fff; --bio-action-fg:#214edd; --bio-action-hover:#eaf2ff; --bio-action-press:#d6e5ff;
+  --bio-action-edge:#b4ceff; --bio-action-shadow:#0a278754;
+  --bio-share-bg:var(--bio-action-bg); --bio-share-fg:var(--bio-action-fg);
+  --bio-share-hover:var(--bio-action-hover); --bio-share-press:var(--bio-action-press);
+  --bio-card-shadow:#1e3c7515; --bio-dialog-shadow:#18274136; --bio-veil:#11234859;
+}
+[data-theme=dark] :is(.bio-lab,#bio-share-dialog) {
+  --bio-button-hover:#3465f6; --bio-button-press:#1d4cda; --bio-health-ink:#92b7ff; --bio-health-wash:#1b345b;
+  --bio-highlight:#b2ceff; --bio-ink:#d4e5ff; --bio-ring:#a7c8ff; --bio-muted:#c1cfe6; --bio-faint:#859ab9;
+  --bio-paper:#0c1426; --bio-heading:#f4f7ff; --bio-edge:#30415e; --bio-wash-hover:#254573;
+  --bio-veil:#020819b8; --bio-card-shadow:#02081a4a; --bio-dialog-shadow:#01051166;
+  --bio-chart-bg:#1b273a; --bio-track:#394a61; --bio-chart-edge:#3a4a62
+}
+
+
+@media (forced-colors:none) {
+  body[data-page=phenoage] {background-color:#f5f7fb}
+  [data-theme=dark] body[data-page=phenoage] {background-color:#0c1426}
+  :is(.bio-lab,#bio-share-dialog) {--text-primary:var(--bio-heading);--border-color:var(--bio-edge);--bg-secondary:var(--bio-paper);color:var(--bio-heading)}
+  :is(.bio-lab .bio-primary,#bio-share-dialog .bio-actions #bio-share-native) {color:#fff;background:var(--bio-button)}
+  :is(.bio-lab .bio-primary,#bio-share-dialog .bio-actions #bio-share-native):hover {background:var(--bio-button-hover)}
+  :is(.bio-lab .bio-primary,#bio-share-dialog .bio-actions #bio-share-native):active {background:var(--bio-button-press)}
+  :is(.bio-lab .bio-soft,.bio-lab .bio-plain,#bio-share-dialog .bio-actions #bio-copy-link):hover {background:var(--bio-wash-hover);border-color:var(--bio-health-ink);color:var(--bio-highlight)}
+  .bio-report-cover {color:var(--bio-on-cover);background:var(--bio-cover)}
+  @container (max-width:435px) {.bio-report-cover {background:linear-gradient(0deg,#10238b39,transparent 74%),var(--bio-cover)}}
+  :is(#bio-caption,.bio-shared-kicker) {color:var(--bio-cover-note)}
+  :is(#bio-badge,#bio-sharedTitle .bio-demo-tag) {color:var(--bio-pill-fg);background:var(--bio-pill);box-shadow:inset 0 0 0 1px var(--bio-pill-edge)}
+  #bio-share {background:var(--bio-share-bg);color:var(--bio-share-fg);box-shadow:0 3px 8px var(--bio-action-shadow)}
+  #bio-share:hover {background:var(--bio-share-hover)}
+  #bio-share:active {background:var(--bio-share-press)}
+  :is(#bio-share,#bio-sharedTitle,#bio-reportTitle):focus-visible {outline-color:var(--bio-cover-ring)}
+  #bio-share-dialog {box-shadow:0 14px 50px var(--bio-dialog-shadow)}
+  #bio-share-dialog::backdrop {background:var(--bio-veil)}
+  body[data-page=phenoage-card] {background:linear-gradient(115deg,var(--bg-secondary),#edf3ff)}
+  [data-theme=dark] body[data-page=phenoage-card] {background:linear-gradient(115deg,#0c1426,#1b345b)}
+}
+
+
+:is(.bio-lab,#bio-share-dialog) {--bio-danger:#a32024;--bio-danger-wash:#fff2f0}
+[data-theme=dark] :is(.bio-lab,#bio-share-dialog) {--bio-danger:#ffb7b7;--bio-danger-wash:#482433}
+:is(.bio-lab,#bio-share-dialog) [hidden],#bio-share-dialog[hidden]{display:none!important}
+.bio-lab button,#bio-share-dialog button {cursor:pointer;font-family:inherit}
+.bio-lab button {border:0}
+.bio-lab .bio-plain,.bio-lab .bio-soft {border:1px solid var(--bio-faint)}
+.bio-lab .bio-soft {border-color:var(--bio-health-ink)}
+.bio-lab #bio-fill:disabled {opacity:.55;cursor:not-allowed}
+.bio-lab fieldset {padding:0}
+.bio-lab .bio-sex-options label {margin:0}
+.bio-lab .bio-sex-options input {margin:0}
+.bio-lab .bio-warnings {padding:12px;margin:14px 0;background:var(--bio-danger-wash);color:var(--bio-danger);border-radius:10px;font-size:14px}
+.bio-lab .bio-warnings ul {padding-left:20px;margin-top:5px}
+.bio-lab .bio-noscript {font-size:14px;color:var(--bio-danger);margin-bottom:12px}
+.bio-lab .pheno-about {margin:22px 0}
+.bio-lab .pheno-related {margin:24px 0}
+.bio-lab .pheno-related h2 {margin-bottom:14px}
+.bio-lab #bio-reportTitle {scroll-margin-top:calc(var(--header-height) + 20px)}
+@media(max-width:768px) {
+  html:has(body[data-page=phenoage]) {scroll-padding-bottom:88px}
+}
+.bio-lab .bio-compound select {max-width:65%}
+@media(pointer:coarse){.bio-lab .bio-compound select{font-size:16px}}
+@media(max-width:349px){.bio-lab .bio-grid-inputs,.bio-lab .bio-profile{grid-template-columns:1fr}}
+
+.bio-lab :focus-visible,#bio-share-dialog :focus-visible {outline:3px solid var(--bio-ring);outline-offset:3px}

@@ -146,7 +146,7 @@
   
 <div class="container">
     <!-- 상품 상세 정보: 이미지 | 요약(브랜드·상품명·가격·재고) / 부가(단위 가격·수치·버튼) -->
-    <div class="product-detail">
+    <div class="product-detail product-detail--compare">
         <div class="product-detail-grid">
             <div class="product-gallery">
                 <div class="main-image">
@@ -166,69 +166,40 @@
                 </div>
 
                 
-                <div class="price-section">
-                    
-                    <div class="price-current">₩49,196</div>
-                    
-                </div>
-
-                <p class="availability-line out-of-stock">품절</p>
-                
             </div>
 
             <div class="product-extras">
                 
                 
+                <!-- 어디서 살까 -->
+                <section class="store-compare" aria-labelledby="store-compare-verdict">
+                    <p class="store-compare-verdict" id="store-compare-verdict">iHerb는 지금 품절이에요</p>
+                    <p class="affiliate-disclosure"><span class="disclosure-marker">광고</span> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+                    <ol class="store-offers" aria-label="판매처별 가격">
+                        
+                        <li class="store-offer" data-store="coupang">
+                            <span class="store-key store-key--coupang" aria-hidden="true"></span>
+                            <span class="store-offer-name">쿠팡<span class="store-offer-sub"><img class="store-offer-mark" src="../assets/stores/coupang-rocket-jikgu.png" alt="로켓직구" width="65" height="16"></span><span class="store-offer-detail">오늘 42,500~47,300원 사이</span></span>
+                            <span class="store-offer-figure">
+                                <span class="store-offer-price">₩46,900</span></span>
+                        </li>
+                        
+                        <li class="store-offer is-unavailable" data-store="iherb">
+                            <span class="store-key store-key--iherb" aria-hidden="true"></span>
+                            <span class="store-offer-name">iHerb</span>
+                            <span class="store-offer-figure">
+                                <span class="store-offer-price">₩49,196</span><span class="store-offer-note">품절</span></span>
+                        </li>
+                        
+                    </ol>
+                </section>
 
-
-
-                <!-- 가격 수치: 역대 최저/최고/평균 (차트 기간 기준) -->
-                <div class="stats-cards">
-                    <div class="stat-card lowest">
-                        <div class="stat-icon lowest">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                            </svg>
-                        </div>
-                        <div class="stat-info">
-                            <div class="stat-label">역대 최저가</div>
-                            <div class="stat-value">₩37,904</div>
-                        </div>
-                    </div>
-                    <div class="stat-card highest">
-                        <div class="stat-icon highest">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="12" y1="2" x2="12" y2="22"></line>
-                                <polyline points="19 9 12 2 5 9"></polyline>
-                            </svg>
-                        </div>
-                        <div class="stat-info">
-                            <div class="stat-label">역대 최고가</div>
-                            <div class="stat-value">₩49,579</div>
-                        </div>
-                    </div>
-                    <div class="stat-card average">
-                        <div class="stat-icon average">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                                <polyline points="12 5 19 12 12 19"></polyline>
-                            </svg>
-                        </div>
-                        <div class="stat-info">
-                            <div class="stat-label">평균가</div>
-                            <div class="stat-value">₩45,539</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="action-buttons">
-                    <a href="https://kr.iherb.com/pr/sports-research-omega-3-fish-oil-triple-strength-90-softgels/90284?rcode=DOI2225" target="_blank" rel="sponsored noopener" class="btn-primary">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M3 3h7a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H3z"></path>
-                            <path d="M21 3h-7a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h8z"></path>
-                        </svg>
-                        iHerb에서 구매하기
-                    </a>
+                <div class="action-buttons action-buttons--stores" id="store-buttons">
+                    
+                    <a href="https://link.coupang.com/a/jSpTAjMuGq" target="_blank" rel="sponsored noopener" class="btn-store btn-store--coupang is-primary">쿠팡에서 구매</a>
+                    
+                    <a href="https://kr.iherb.com/pr/sports-research-omega-3-fish-oil-triple-strength-90-softgels/90284?rcode=DOI2225" target="_blank" rel="sponsored noopener" class="btn-store btn-store--iherb is-unavailable">iHerb 품절</a>
+                    
                     
 <button class="btn-secondary favorite-detail-btn" data-favorite-toggle data-product-id="207" aria-pressed="false" aria-label="관심상품 추가" type="button">
     <svg class="favorite-icon-outline" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -255,16 +226,31 @@
   
 </svg><span>알려 주셔서 고마워요</span></span>
                 </div>
+
+                <div class="report-return" data-report-return role="status" hidden data-nosnippet>
+                    <p>쿠팡에서 본 상품이나 가격이 달랐나요?</p>
+                    <button type="button" class="report-return-go" data-report-return-open aria-haspopup="dialog">알려 주기</button>
+                    <button type="button" class="report-return-close" data-report-return-close aria-label="닫기"><svg class="report-return-icon" data-icon="x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  
+  <path d="M18 6 6 18"></path>
+  <path d="m6 6 12 12"></path>
+  
+</svg></button>
+                </div>
+
+                
+
+
                 
             </div>
         </div>
     </div>
 
     
-    <!-- 가격 추이 차트 -->
-    <div class="chart-section">
+    <!-- 가격 추이(비교) -->
+    <section class="chart-section chart-section--compare" aria-labelledby="chart-title">
         <div class="section-header">
-            <h2 class="section-title">
+            <h2 class="section-title" id="chart-title">
                 <svg class="section-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <line x1="18" y1="20" x2="18" y2="10"></line>
                     <line x1="12" y1="20" x2="12" y2="4"></line>
@@ -273,26 +259,65 @@
                 가격 추이
             </h2>
             <div class="chart-controls">
-                <button class="chart-period active" data-period="30">30일</button>
-                <button class="chart-period" data-period="90">90일</button>
+                <button class="chart-period active" data-period="30" type="button">30일</button>
+                <button class="chart-period" data-period="90" type="button">90일</button>
             </div>
         </div>
-        <ul class="chart-legend chart-legend--single" aria-label="범례" hidden>
-            <li><span class="store-key store-key--iherb" aria-hidden="true"></span>판매가</li>
-            <li><span class="store-key store-key--iherb-list" aria-hidden="true"></span>정가</li>
+        <p class="chart-takeaway" id="chart-takeaway"></p>
+
+        <table class="store-stats">
+            <caption class="sr-only">판매처별 가격 (단위: 원)</caption>
+            <colgroup>
+                <col class="col-store"><col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num"><col class="col-range">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th scope="col">판매처 <span class="unit">(원)</span></th>
+                    <th scope="col">지금</th>
+                    <th scope="col"><span data-period-label>30일</span> 최저</th>
+                    <th scope="col">평균</th>
+                    <th scope="col">최고</th>
+                    <th scope="col" class="col-range-head">가격 범위<span class="range-head-key">● 지금 · ┃ 평균</span></th>
+                </tr>
+            </thead>
+            <tbody id="store-stats-body"></tbody>
+        </table>
+
+        <ul class="chart-legend" aria-label="범례">
+            <li><span class="store-key store-key--iherb" aria-hidden="true"></span>iHerb 판매가</li>
+            <li data-legend="iherb-list" hidden><span class="store-key store-key--iherb-list" aria-hidden="true"></span>iHerb 정가</li>
+            <li><span class="store-key store-key--coupang" aria-hidden="true"></span>쿠팡 하루 최저가</li>
+            <li><span class="store-key store-key--coupang-range" aria-hidden="true"></span>쿠팡 하루 최저~최고</li>
         </ul>
         <div class="chart-container">
-            <canvas id="priceHistoryChart"></canvas>
+            <canvas id="priceHistoryChart" role="img" aria-label="iHerb와 쿠팡의 가격 추이. 위 표에서 판매처별 지금·최저·평균·최고 가격을 볼 수 있습니다."></canvas>
         </div>
-    </div>
+    </section>
 
     <div class="product-notice" aria-label="가격 및 리워드 안내">
         <ul>
             <li>가격을 확인한 이후 쇼핑몰의 가격이 변경되어 차이가 있을 수 있습니다. 쇼핑몰에서 다시 한 번 확인해 주세요.</li>
-            <li>최고가/최저가/평균가는 가격 추이 그래프 내에서의 가격을 의미합니다.</li>
-            <li>'구매하러 가기' 버튼을 통해 구매할 경우, 비라임에게 리워드 포인트가 적립됩니다. 리워드 포인트는 비라임의 무료 운영에 힘이 됩니다.</li>
+            <li>비교 가격은 배송비·쿠폰·카드 할인·쿠팡 와우 회원가를 반영하지 않은 상품 가격입니다.</li>
+            <li>쿠팡 가격 추이는 하루 중 가장 낮았던 가격이고, 오늘은 마지막으로 확인한 가격입니다. 쿠팡의 최고가는 하루 중 가장 높았던 가격입니다.</li>
+            <li>'iHerb에서 구매' 버튼을 통해 구매할 경우, 비라임에게 리워드 포인트가 적립됩니다. 리워드 포인트는 비라임의 무료 운영에 힘이 됩니다.</li>
         </ul>
     </div>
+    <dialog class="coupang-confirm" id="coupang-confirm" aria-labelledby="coupang-confirm-title" aria-describedby="coupang-confirm-lead">
+        <div class="coupang-confirm-body" tabindex="-1" data-nosnippet>
+            <h2 class="coupang-confirm-title" id="coupang-confirm-title">쿠팡에서 한 번 더 확인해 주세요</h2>
+            <p class="coupang-confirm-lead" id="coupang-confirm-lead">쿠팡 상품은 수시로 바뀌어요.<br>수량과 <strong class="coupang-confirm-em">로켓직구</strong> 배송 상품이 맞는지 다시 확인하고 구매해 주세요.</p>
+            <dl class="coupang-confirm-checks">
+                <div><dt>상품</dt><dd>Sports Research 오메가3 피쉬 오일, 3배 강도</dd></div>
+                <div><dt>배송</dt><dd><img class="coupang-confirm-mark" src="../assets/stores/coupang-rocket-jikgu.png" alt="로켓직구" width="65" height="16"></dd></div>
+                <div><dt>수량</dt><dd>90정 × 1개</dd></div>
+            </dl>
+            <label class="coupang-confirm-skip"><input type="checkbox" data-coupang-confirm-skip>오늘 하루 보지 않기</label>
+            <div class="coupang-confirm-actions">
+                <button type="button" class="coupang-confirm-btn coupang-confirm-cancel" data-coupang-confirm-cancel>취소</button>
+                <a class="coupang-confirm-btn coupang-confirm-go" data-coupang-confirm-go href="https://link.coupang.com/a/jSpTAjMuGq" target="_blank" rel="sponsored noopener">쿠팡으로 이동</a>
+            </div>
+        </div>
+    </dialog>
     
 
     <dialog class="report-dialog" id="product-report" aria-labelledby="product-report-title">
@@ -302,18 +327,17 @@
                 <fieldset class="report-kinds">
                     <legend class="report-legend">무엇이 다른가요?</legend>
                     <label class="report-kind">
-                        <input type="radio" name="kind" value="iherb_price" data-link="" data-text="" data-placeholder="예: iHerb에서는 25,900원이에요">
-                        <span class="report-kind-text">iHerb 가격이 달라요</span>
+                        <input type="radio" name="kind" value="coupang_product" data-link="optional" data-text="" data-placeholder="예: 쿠팡은 120정짜리예요">
+                        <span class="report-kind-text">쿠팡 상품이 달라요</span>
+                        <span class="report-kind-sub">용량·개수가 다르거나 다른 제품</span>
                     </label>
                     <label class="report-kind">
-                        <input type="radio" name="kind" value="iherb_info" data-link="" data-text="" data-placeholder="예: 사진은 120정인데 이름은 240정이에요">
-                        <span class="report-kind-text">상품 정보가 달라요</span>
-                        <span class="report-kind-sub">이름·용량·사진</span>
+                        <input type="radio" name="kind" value="coupang_price" data-link="" data-text="" data-placeholder="예: 쿠팡에서 29,900원이에요">
+                        <span class="report-kind-text">쿠팡 가격이 달라요</span>
                     </label>
                     <label class="report-kind">
-                        <input type="radio" name="kind" value="coupang_suggest" data-link="required" data-text="" data-placeholder="예: 같은 240정짜리예요">
-                        <span class="report-kind-text">쿠팡에서도 팔아요</span>
-                        <span class="report-kind-sub">로켓직구 상품 링크를 알려 주세요</span>
+                        <input type="radio" name="kind" value="iherb" data-link="" data-text="" data-placeholder="예: iHerb에서는 품절이에요">
+                        <span class="report-kind-text">iHerb 가격·정보가 달라요</span>
                     </label>
                     <label class="report-kind">
                         <input type="radio" name="kind" value="other" data-link="" data-text="required" data-placeholder="어떤 점이 다른지 적어 주세요">
@@ -374,7 +398,7 @@
   </div>
   <div class="footer-bottom">
     <p>&copy; 2026 BLime. All rights reserved.</p>
-    <p class="update-time">마지막 업데이트: 2026-12-29 07:16:05</p>
+    <p class="update-time">마지막 업데이트: 2027-01-01 09:10:59</p>
   </div>
 </footer>
   
@@ -429,9 +453,9 @@
 </nav>
   
 
-<script type="application/json" id="price-chart-data">{"is_on_sale": false, "labels": ["2026-10-01", "2026-10-02", "2026-10-03", "2026-10-04", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-10", "2026-10-11", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-17", "2026-10-18", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29"], "original_prices": [39180.0, 38422.0, 38422.0, 38444.0, 38444.0, 38444.0, 38444.0, 38444.0, 38444.0, 38444.0, 38444.0, 38444.0, 38444.0, 38444.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 48745.0, 48745.0, 48745.0, 48745.0, 48745.0, 48745.0, 48745.0, 48880.0, 48880.0, 48880.0, 49306.0, 49541.0, 49579.0, 49579.0, 49579.0, 49579.0, 49579.0, 48558.0, 48562.0, 48566.0, 48566.0, 48566.0, 48566.0, 48566.0, 48566.0, 48883.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 47859.0, 47897.0, 47897.0, 48244.0, 48244.0, 48244.0, 48244.0, 48244.0, 48747.0, 49196.0, 49196.0, 49196.0, 49196.0, 49196.0, 49196.0, 49196.0, 49196.0, 49196.0, 49196.0, 49196.0], "prices": [39180.0, 38422.0, 38422.0, 38444.0, 38444.0, 38444.0, 38444.0, 38444.0, 38444.0, 38444.0, 38444.0, 38444.0, 38444.0, 38444.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 37904.0, 48745.0, 48745.0, 48745.0, 48745.0, 48745.0, 48745.0, 48745.0, 48880.0, 48880.0, 48880.0, 49306.0, 49541.0, 49579.0, 49579.0, 49579.0, 49579.0, 49579.0, 48558.0, 48562.0, 48566.0, 48566.0, 48566.0, 48566.0, 48566.0, 48566.0, 48883.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 48884.0, 47859.0, 47897.0, 47897.0, 48244.0, 48244.0, 48244.0, 48244.0, 48244.0, 48747.0, 49196.0, 49196.0, 49196.0, 49196.0, 49196.0, 49196.0, 49196.0, 49196.0, 49196.0, 49196.0, 49196.0]}</script>
+<script type="application/json" id="price-compare-data">{"today":"2027-01-01","labels":["2026-10-04","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-10","2026-10-11","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-17","2026-10-18","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-24","2026-10-25","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-10-31","2026-11-01","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-07","2026-11-08","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-28","2026-11-29","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01"],"iherb":{"sale":[38444,38444,38444,38444,38444,38444,38444,38444,38444,38444,38444,37904,37904,37904,37904,37904,37904,37904,37904,37904,37904,37904,37904,37904,37904,48745,48745,48745,48745,48745,48745,48745,48880,48880,48880,49306,49541,49579,49579,49579,49579,49579,48558,48562,48566,48566,48566,48566,48566,48566,48883,48884,48884,48884,48884,48884,48884,48884,48884,48884,48884,48884,48884,48884,48884,48884,48884,47859,47897,47897,48244,48244,48244,48244,48244,48747,49196,49196,49196,49196,49196,49196,49196,49196,49196,49196,49196,49196,49196,49196],"list":[38444,38444,38444,38444,38444,38444,38444,38444,38444,38444,38444,37904,37904,37904,37904,37904,37904,37904,37904,37904,37904,37904,37904,37904,37904,48745,48745,48745,48745,48745,48745,48745,48880,48880,48880,49306,49541,49579,49579,49579,49579,49579,48558,48562,48566,48566,48566,48566,48566,48566,48883,48884,48884,48884,48884,48884,48884,48884,48884,48884,48884,48884,48884,48884,48884,48884,48884,47859,47897,47897,48244,48244,48244,48244,48244,48747,49196,49196,49196,49196,49196,49196,49196,49196,49196,49196,49196,49196,49196,49196],"now":49196,"available":false},"coupang":{"line":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,37900,39000,37600,42000,42000,42000,41500,40900,40900,40900,40400,42600,42600,42600,41600,40000,40000,41000,41000,40500,40500,40500,42100,40500,40500,41600,41600,41600,41600,41600,41600,41600,50600,50600,43700,44200,44200,44200,40500,50600,50200,43900,43900,43900,43900,42800,45300,43200,43200,42900,42900,44900,39100,19000,40900,40900,43700,43700,43700,43600,43600,42500,46900],"low":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,37900,39000,37600,42000,42000,42000,41500,40900,40900,40900,40400,42600,42600,42600,41600,40000,40000,41000,41000,40500,40500,40500,42100,40500,40500,41600,41600,41600,41600,41600,41600,41600,50600,50600,43700,44200,44200,44200,40500,50600,50200,43900,43900,43900,43900,42800,45300,43200,43200,42900,42900,44900,39100,19000,40900,40900,43700,43700,43700,43600,43600,42500,42500],"high":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,37900,41600,47600,48700,48700,48700,48700,48700,40900,47900,42600,42600,42600,42600,50600,50600,48700,48700,41000,48700,40500,42100,42100,42100,41600,50600,50600,41600,41600,41600,50600,50600,50600,50600,50600,50600,50600,50600,50600,50600,50600,50200,50200,50200,50200,50200,50200,52500,50600,44800,44900,44900,53000,50200,42600,43700,43700,43700,43700,43700,43700,43700,47300],"now":46900,"available":true},"order":["coupang","iherb"],"thresholds":{"tie_min_won":300,"tie_rate":0.01,"takeaway_min_days":7}}</script>
 
-<script type="application/json" id="product-report-data">{"product_id":207,"view":"single","shown":{"iherb_price":49196,"coupang_price":null,"coupang_link":null},"function_url":"https://owzhzchjhrpyreinicuq.supabase.co/functions/v1/report-product-issue"}</script>
+<script type="application/json" id="product-report-data">{"product_id":207,"view":"compare","shown":{"iherb_price":49196,"coupang_price":46900,"coupang_link":"https://link.coupang.com/a/jSpTAjMuGq"},"function_url":"https://owzhzchjhrpyreinicuq.supabase.co/functions/v1/report-product-issue"}</script>
 
   
   <script src="../js/format.js"></script>
@@ -447,6 +471,9 @@
   
 <script src="../js/price_chart_common.js"></script>
 <script src="../js/product_detail.js"></script>
+
+<script src="../js/product_compare.js"></script>
+<script src="../js/coupang_confirm.js"></script>
 <script src="../js/product_report.js"></script>
 
 <script src="../js/iherb_code_coach.js"></script>

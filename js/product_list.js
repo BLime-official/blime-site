@@ -50,15 +50,20 @@
         return searchableText.toLowerCase().includes(query.toLowerCase()) ? 1 : 0;
     };
 
-    const filterAndRankProducts = (products, query) => products
-        .map((product, index) => ({
-            product,
-            index,
-            score: scoreProductForQuery(product, query)
-        }))
-        .filter(result => result.score > 0)
-        .sort((a, b) => (b.score - a.score) || (a.index - b.index))
-        .map(result => result.product);
+    const filterAndRankProducts = (products, query) => {
+        if (typeof window.BLIME_SEARCH?.rank === 'function') {
+            return window.BLIME_SEARCH.rank(products, query);
+        }
+        return products
+            .map((product, index) => ({
+                product,
+                index,
+                score: scoreProductForQuery(product, query)
+            }))
+            .filter(result => result.score > 0)
+            .sort((a, b) => (b.score - a.score) || (a.index - b.index))
+            .map(result => result.product);
+    };
 
     // 검색 화면 셸(.mobile-search-shell)의 data-search-state에 지금 보이는 상태를 적는다. search.css가 이 값으로 인기 검색어의 자리를 바꾼다
     // (결과 없음이면 요청 카드 아래, 링크 카드이면 숨김).

@@ -14,7 +14,7 @@
 </script>
 <title>생체나이 계산기 - 비라임</title>
 
-<meta name="description" content="건강검진 혈액검사 9가지와 만 나이로 연구에서 쓰는 생체나이(PhenoAge)를 계산합니다. 수치는 브라우저 안에서만 계산하고 저장하지 않습니다.">
+<meta name="description" content="건강검진 혈액검사 9가지와 만 나이, 성별로 KDM-BA, PhenoAge, 항상성 지수(HD)를 계산합니다. 입력값은 브라우저 안에서만 계산하고 저장하지 않습니다.">
 
 
 
@@ -25,7 +25,7 @@
 <meta property="og:site_name" content="비라임">
 <meta property="og:type" content="website">
 <meta property="og:title" content="생체나이 계산기 - 비라임">
-<meta property="og:description" content="건강검진 혈액검사 9가지와 만 나이로 연구에서 쓰는 생체나이(PhenoAge)를 계산합니다. 수치는 브라우저 안에서만 계산하고 저장하지 않습니다.">
+<meta property="og:description" content="건강검진 혈액검사 9가지와 만 나이, 성별로 KDM-BA, PhenoAge, 항상성 지수(HD)를 계산합니다. 입력값은 브라우저 안에서만 계산하고 저장하지 않습니다.">
 <meta property="og:url" content="https://blime.app/health/phenoage/">
 
 <meta property="og:image" content="https://blime.app/assets/logo.png">
@@ -141,188 +141,259 @@
   </div>
 </header>
   
-<main class="pheno-main">
-  <div class="pheno-container">
-    <header class="pheno-head">
-      <p class="pheno-eyebrow">PhenoAge · 연구 기반 지표</p>
-      <h1 class="pheno-title">생체나이 계산기</h1>
-      <p class="pheno-lead">건강검진의 혈액검사 9가지와 만 나이로, 연구에서 쓰는 생체나이(PhenoAge)를 계산합니다.</p>
-      <p class="pheno-privacy">
-        <svg class="pheno-privacy-icon" data-icon="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  
-  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
-  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-  
-</svg>
-        <span>입력한 수치와 결과는 이 브라우저 안에서 계산에만 쓰이고, 서버나 외부로 보내거나 저장하지 않습니다.</span>
-      </p>
-    </header>
-
-    <div class="pheno-layout">
-      <form class="pheno-form" id="pheno-form" novalidate autocomplete="off">
-        <fieldset class="pheno-group">
-          <legend>나이</legend>
-          <div class="pheno-fields">
-            <div class="pheno-field" data-field="age">
-              <label for="f-age">만 나이</label>
-              <div class="pheno-input"><input id="f-age" type="text" inputmode="decimal" spellcheck="false" aria-describedby="f-age-unit f-age-hint"><span class="pheno-unit" id="f-age-unit">세</span></div>
-              <p class="pheno-hint" id="f-age-hint">검사한 날 기준, 만 20세 이상</p>
-              <p class="pheno-error" id="f-age-error" hidden></p>
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset class="pheno-group">
-          <legend>생화학 검사</legend>
-          <div class="pheno-fields">
-            <div class="pheno-field" data-field="albumin">
-              <label for="f-albumin">알부민 <span class="pheno-abbr">Albumin</span></label>
-              <div class="pheno-input"><input id="f-albumin" type="text" inputmode="decimal" spellcheck="false" aria-describedby="f-albumin-unit"><span class="pheno-unit" id="f-albumin-unit">g/dL</span></div>
-              <p class="pheno-error" id="f-albumin-error" hidden></p>
-            </div>
-            <div class="pheno-field" data-field="alp">
-              <label for="f-alp">ALP <span class="pheno-abbr">알칼리성 인산분해효소</span></label>
-              <div class="pheno-input"><input id="f-alp" type="text" inputmode="decimal" spellcheck="false" aria-describedby="f-alp-unit f-alp-hint"><span class="pheno-unit" id="f-alp-unit">U/L</span></div>
-              <p class="pheno-hint" id="f-alp-hint">AST·ALT·감마지티피와 다른 항목입니다</p>
-              <p class="pheno-error" id="f-alp-error" hidden></p>
-            </div>
-            <div class="pheno-field" data-field="creatinine">
-              <label for="f-creatinine">크레아티닌 <span class="pheno-abbr">Creatinine</span></label>
-              <div class="pheno-input"><input id="f-creatinine" type="text" inputmode="decimal" spellcheck="false" aria-describedby="f-creatinine-unit f-creatinine-hint"><span class="pheno-unit" id="f-creatinine-unit">mg/dL</span></div>
-              <p class="pheno-hint" id="f-creatinine-hint">eGFR이 아니라 크레아티닌 수치입니다</p>
-              <p class="pheno-error" id="f-creatinine-error" hidden></p>
-            </div>
-            <div class="pheno-field" data-field="glucose">
-              <label for="f-glucose">공복 혈당 <span class="pheno-abbr">Glucose</span></label>
-              <div class="pheno-input"><input id="f-glucose" type="text" inputmode="decimal" spellcheck="false" aria-describedby="f-glucose-unit f-glucose-hint"><span class="pheno-unit" id="f-glucose-unit">mg/dL</span></div>
-              <p class="pheno-hint" id="f-glucose-hint">당화혈색소(HbA1c)가 아닙니다</p>
-              <p class="pheno-error" id="f-glucose-error" hidden></p>
-            </div>
-            <div class="pheno-field" data-field="crp">
-              <label for="f-crp">CRP <span class="pheno-abbr">또는 hs-CRP</span></label>
-              <div class="pheno-input"><input id="f-crp" type="text" inputmode="decimal" spellcheck="false" aria-describedby="f-crp-hint"><select class="pheno-unit-select" id="f-crp-unit" aria-label="CRP 단위"><option value="">단위 선택</option><option>mg/dL</option><option>mg/L</option></select></div>
-              <p class="pheno-hint" id="f-crp-hint">같은 숫자라도 단위에 따라 10배 차이 납니다</p>
-              <p class="pheno-error" id="f-crp-error" hidden></p>
-              <label class="pheno-check"><input type="checkbox" id="f-crp-lt"> 검진표에 ‘미만’(&lt;)으로 적혀 있어요</label>
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset class="pheno-group">
-          <legend>일반 혈액 검사 <span class="pheno-abbr">CBC</span></legend>
-          <div class="pheno-fields">
-            <div class="pheno-field" data-field="wbc">
-              <label for="f-wbc">백혈구 <span class="pheno-abbr">WBC</span></label>
-              <div class="pheno-input"><input id="f-wbc" type="text" inputmode="decimal" spellcheck="false" aria-describedby="f-wbc-hint"><select class="pheno-unit-select" id="f-wbc-unit" aria-label="백혈구 단위"><option>10³/µL</option><option>/µL</option></select></div>
-              <p class="pheno-hint" id="f-wbc-hint">5,500/µL는 5.5 × 10³/µL입니다</p>
-              <p class="pheno-error" id="f-wbc-error" hidden></p>
-            </div>
-            <div class="pheno-field" data-field="lymph">
-              <label for="f-lymph">림프구 <span class="pheno-abbr">Lymphocyte</span></label>
-              <div class="pheno-input"><input id="f-lymph" type="text" inputmode="decimal" spellcheck="false" aria-describedby="f-lymph-unit f-lymph-hint"><span class="pheno-unit" id="f-lymph-unit">%</span></div>
-              <p class="pheno-hint" id="f-lymph-hint">개수(10³/µL)가 아니라 비율(%)입니다</p>
-              <p class="pheno-error" id="f-lymph-error" hidden></p>
-            </div>
-            <div class="pheno-field" data-field="mcv">
-              <label for="f-mcv">MCV <span class="pheno-abbr">평균적혈구용적</span></label>
-              <div class="pheno-input"><input id="f-mcv" type="text" inputmode="decimal" spellcheck="false" aria-describedby="f-mcv-unit"><span class="pheno-unit" id="f-mcv-unit">fL</span></div>
-              <p class="pheno-error" id="f-mcv-error" hidden></p>
-            </div>
-            <div class="pheno-field" data-field="rdw">
-              <label for="f-rdw">RDW-CV <span class="pheno-abbr">적혈구분포폭</span></label>
-              <div class="pheno-input"><input id="f-rdw" type="text" inputmode="decimal" spellcheck="false" aria-describedby="f-rdw-unit f-rdw-hint"><span class="pheno-unit" id="f-rdw-unit">%</span></div>
-              <p class="pheno-hint" id="f-rdw-hint">RDW-SD(fL)가 아니라 RDW-CV(%)입니다</p>
-              <p class="pheno-error" id="f-rdw-error" hidden></p>
-            </div>
-          </div>
-        </fieldset>
-
-        <p class="pheno-summary" role="alert" hidden></p>
-        <noscript><p class="pheno-noscript">계산하려면 브라우저에서 JavaScript를 켜&nbsp;주세요.</p></noscript>
-        <div class="pheno-actions">
-          <button type="submit" class="pheno-submit">계산하기</button>
-          <button type="button" class="pheno-example">예시 수치 넣기</button>
-          <button type="button" class="pheno-clear">지우기</button>
-        </div>
-      </form>
-
-      <aside class="pheno-side">
-        <section class="pheno-guide" aria-labelledby="pheno-guide-title">
-          <h2 id="pheno-guide-title">검진표 어디에 있나요?</h2>
-          <p>국가 일반건강검진에는 9가지 중 <b>공복 혈당과 크레아티닌만</b> 있습니다. 나머지는 종합검진이나 따로 받은 혈액검사 결과지의 ‘일반 혈액 검사(CBC)’와 ‘생화학 검사’ 칸에서 찾으세요. 같은 날 검사한 수치를 넣으세요.</p>
-        </section>
-        <div class="pheno-placeholder">만 나이와 9가지 수치를 넣고 계산하면 여기에 생체나이가 나옵니다.</div>
-        <p class="sr-only" role="status" data-out="status"></p>
-        <section class="pheno-result" hidden>
-          <p class="pheno-result-label" tabindex="-1">나의 생체나이 <span class="pheno-tag" hidden>예시 수치</span></p>
-          <p class="pheno-result-age"><strong data-out="age">0.0</strong><span>세</span></p>
-          <p class="pheno-result-diff" data-out="diff"></p>
-          <div class="pheno-bar" hidden></div>
-          <p class="pheno-result-note" data-out="crp" hidden></p>
-          <p class="pheno-result-note is-check" data-out="big" hidden>차이가 아주 큽니다. 수치와 단위가 검진표와 같은지 한 번 더 봐 주세요.</p>
-          <p class="pheno-result-foot">연구용 추정값이며, 진단이나 사망 위험, 남은 수명을 예측할 수는 없습니다.</p>
-          <div class="pheno-stale" hidden><span>수치가 바뀌었습니다.</span><button type="button" class="pheno-recalc">다시 계산</button></div>
-        </section>
-      </aside>
-    </div>
-
-    <section class="pheno-about" aria-labelledby="pheno-about-title">
-      <h2 id="pheno-about-title">생체나이(PhenoAge)는 무엇인가요</h2>
-      <div class="pheno-about-grid">
-        <article>
-          <h3>무엇으로 만들었나요</h3>
-          <p>미국 성인 약 1만 명의 혈액검사와 그 뒤의 사망 기록을 따라가, 같은 나이라도 위험이 다른 정도를 가장 잘 가르는 수치 9가지를 고른 지표입니다(Levine 등, 2018).</p>
-        </article>
-        <article>
-          <h3>숫자는 어떻게 읽나요</h3>
-          <p>만 나이와 같으면 연구 표본에서 그 나이의 평균 수준이라는 뜻입니다. 연구에서는 생체나이가 만 나이보다 높을수록 그 뒤에 사망하거나 병에 걸린 사람이 많았습니다.</p>
-        </article>
-        <article>
-          <h3>알 수 없는 것</h3>
-          <p>병이 있는지, 얼마나 더 살지는 알 수 없습니다. 감기·염증이 있거나 심한 운동 직후처럼 수치가 평소와 다를 때는 결과도 달라집니다.</p>
-        </article>
-      </div>
-
-      <details class="pheno-more">
-        <summary>연구 근거</summary>
-        <ul>
-          <li>Levine ME 등. An epigenetic biomarker of aging for lifespan and healthspan. <i>Aging</i> 2018;10(4):573–591. 미국 국민건강영양조사(NHANES III) 성인 9,926명으로 식을 만들고, 다른 조사(NHANES IV)로 확인했습니다. <a href="https://doi.org/10.18632/aging.101414" target="_blank" rel="noopener">doi:10.18632/aging.101414</a></li>
-          <li>Liu Z 등. A new aging measure captures morbidity and mortality risk across diverse subpopulations from NHANES IV. <i>PLOS Medicine</i> 2018;15(12):e1002718. 같은 식이 사망과 여러 질병 위험을 성별·인종·건강 상태가 다른 집단에서도 가르는지 확인했습니다. <a href="https://doi.org/10.1371/journal.pmed.1002718" target="_blank" rel="noopener">doi:10.1371/journal.pmed.1002718</a></li>
-        </ul>
-      </details>
-      <details class="pheno-more">
-        <summary>한국인에게 쓸 때의 한계</summary>
-        <ul>
-          <li>미국 성인 자료로 만든 식이라, 한국인에게 같은 기준이 그대로 맞는지는 충분히 확인되지 않았습니다.</li>
-          <li>만 20세 이상 성인용입니다. 임신 중이거나 급성 질환이 있을 때의 수치로는 해석하지 마세요.</li>
-          <li>검사 기관마다 측정 방법이 조금씩 달라, 같은 사람도 기관에 따라 결과가 달라질 수 있습니다.</li>
-        </ul>
-      </details>
-      <details class="pheno-more">
-        <summary>단위와 계산식</summary>
-        <table class="pheno-table">
-          <thead><tr><th>항목</th><th>이 계산기의 단위</th><th>식에 넣는 단위</th></tr></thead>
-          <tbody>
-            <tr><td>알부민</td><td>g/dL</td><td>g/L (× 10)</td></tr>
-            <tr><td>크레아티닌</td><td>mg/dL</td><td>µmol/L (× 88.4)</td></tr>
-            <tr><td>공복 혈당</td><td>mg/dL</td><td>mmol/L (× 0.0555)</td></tr>
-            <tr><td>CRP</td><td>mg/dL 또는 mg/L</td><td>mg/dL의 자연로그 (mg/L은 ÷ 10)</td></tr>
-            <tr><td>백혈구</td><td>10³/µL 또는 /µL</td><td>10³/µL (/µL은 ÷ 1,000)</td></tr>
-            <tr><td>림프구 · RDW-CV</td><td>%</td><td>그대로</td></tr>
-            <tr><td>MCV · ALP</td><td>fL · U/L</td><td>그대로</td></tr>
-          </tbody>
-        </table>
-        <p class="pheno-formula">xb = −19.907 − 0.0336 × 알부민 + 0.0095 × 크레아티닌 + 0.1953 × 혈당 + 0.0954 × ln(CRP) − 0.0120 × 림프구 + 0.0268 × MCV + 0.3306 × RDW + 0.00188 × ALP + 0.0554 × 백혈구 + 0.0804 × 나이<br>
-        생체나이 = 141.50225 + ln(0.00553 × H) ÷ 0.090165, H = e<sup>xb</sup> × (e<sup>120 × 0.0076927</sup> − 1) ÷ 0.0076927</p>
-        <p>결과는 소수 첫째 자리까지 보입니다.</p>
-      </details>
-      <details class="pheno-more">
-        <summary>DNA 검사의 PhenoAge와 같은가요?</summary>
-        <p>다릅니다. 같은 연구에서 이 값을 DNA 메틸화로 추정하는 ‘DNAm PhenoAge’도 만들었습니다. 이 계산기는 혈액검사 수치로 계산하는 쪽이고, 두 값은 서로 다를 수 있습니다.</p>
-      </details>
-    </section>
+<main class="container bio-lab" id="bio-calculator" aria-labelledby="bio-labTitle">
+  <a class="bio-return" href="../../"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 쇼핑 홈으로</a>
+  <div class="bio-topline">
+   <div>
+    <h1 tabindex="-1" id="bio-labTitle">생체나이 계산기 <span class="bio-demo-tag">검진표 기반</span></h1>
+    <p class="bio-summary">검진 당시 만 나이와 성별, <wbr>혈액검사 수치 9가지를 입력해 보세요.</p>
+   </div>
+   <div class="bio-lab-tools">
+     <button id="bio-fill" class="bio-soft" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-6 9a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2l-6-9V3M8 14c4-3 5 2 8-.2"/></svg>예시 채우기</button>
+     <button class="bio-plain bio-reset" type="button"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6m-6 0a8.5 8.5 0 1 1 1 7"/></svg>초기화</button>
+   </div>
   </div>
+
+  <div class="bio-lab-layout">
+   <form id="bio-dataForm" method="dialog" autocomplete="off" novalidate aria-labelledby="bio-inputTitle">
+    <div class="bio-row-title">
+      <h2 id="bio-inputTitle">검진 정보</h2>
+      <div class="bio-progress"><progress max="11" value="0" aria-label="입력한 항목 수"></progress><span><b id="bio-count">0</b> / 11</span></div>
+    </div>
+    <div class="bio-profile">
+      <div class="bio-datum">
+    <label for="bio-age">만 나이</label>
+    <div class="bio-compound">
+      <input id="bio-age" type="text" inputmode="numeric" aria-describedby="bio-bad-age bio-unit-age" placeholder="예: 45" required autocomplete="off" spellcheck="false">
+      <span class="bio-unit" id="bio-unit-age">세</span>
+    </div>
+    <p class="bio-wrong" id="bio-bad-age" hidden></p>
+  </div>
+      <fieldset id="bio-sex" aria-describedby="bio-bad-sex">
+       <legend>성별</legend>
+       <div class="bio-sex-options">
+        <label><input type="radio" value="female" id="bio-female" name="bio-sex" required><span>여성</span></label>
+        <label><input type="radio" value="male" id="bio-male" name="bio-sex" required><span>남성</span></label>
+       </div>
+       <p class="bio-wrong" id="bio-bad-sex" hidden></p>
+      </fieldset>
+    </div>
+    <div class="bio-labs">
+      <h2>혈액검사 <span>9개 항목</span></h2>
+      <div class="bio-grid-inputs">
+      <div class="bio-datum">
+    <label for="bio-albumin">알부민</label>
+    <div class="bio-compound">
+      <input id="bio-albumin" type="text" inputmode="decimal" aria-describedby="bio-bad-albumin bio-unit-albumin" placeholder="예: 4.5" required autocomplete="off" spellcheck="false">
+      <select id="bio-unit-albumin" aria-label="알부민 단위"><option value="g/dL">g/dL</option><option value="g/L">g/L</option></select>
+    </div>
+    <p class="bio-wrong" id="bio-bad-albumin" hidden></p>
+  </div>
+<div class="bio-datum">
+    <label for="bio-creatinine">크레아티닌</label>
+    <div class="bio-compound">
+      <input id="bio-creatinine" type="text" inputmode="decimal" aria-describedby="bio-bad-creatinine bio-unit-creatinine" placeholder="예: 0.9" required autocomplete="off" spellcheck="false">
+      <select id="bio-unit-creatinine" aria-label="크레아티닌 단위"><option value="mg/dL">mg/dL</option><option value="µmol/L">µmol/L</option></select>
+    </div>
+    <p class="bio-wrong" id="bio-bad-creatinine" hidden></p>
+  </div>
+<div class="bio-datum">
+    <label for="bio-glucose">혈당</label>
+    <div class="bio-compound">
+      <input id="bio-glucose" type="text" inputmode="decimal" aria-describedby="bio-bad-glucose bio-unit-glucose" placeholder="예: 90" required autocomplete="off" spellcheck="false">
+      <select id="bio-unit-glucose" aria-label="혈당 단위"><option value="mg/dL">mg/dL</option><option value="mmol/L">mmol/L</option></select>
+    </div>
+    <p class="bio-wrong" id="bio-bad-glucose" hidden></p>
+  </div>
+<div class="bio-datum">
+    <label for="bio-crp">CRP / hs-CRP</label>
+    <div class="bio-compound">
+      <input id="bio-crp" type="text" inputmode="decimal" aria-describedby="bio-bad-crp bio-unit-crp" placeholder="예: 0.1" required autocomplete="off" spellcheck="false">
+      <select id="bio-unit-crp" aria-label="CRP / hs-CRP 단위"><option value="mg/dL">mg/dL</option><option value="mg/L">mg/L</option></select>
+    </div>
+    <p class="bio-wrong" id="bio-bad-crp" hidden></p>
+  </div>
+<div class="bio-datum">
+    <label for="bio-lymphocytes">림프구 비율</label>
+    <div class="bio-compound">
+      <input id="bio-lymphocytes" type="text" inputmode="decimal" aria-describedby="bio-bad-lymphocytes bio-unit-lymphocytes" placeholder="예: 32" required autocomplete="off" spellcheck="false">
+      <span class="bio-unit" id="bio-unit-lymphocytes">%</span>
+    </div>
+    <p class="bio-wrong" id="bio-bad-lymphocytes" hidden></p>
+  </div>
+<div class="bio-datum">
+    <label for="bio-mcv">MCV</label>
+    <div class="bio-compound">
+      <input id="bio-mcv" type="text" inputmode="decimal" aria-describedby="bio-bad-mcv bio-unit-mcv" placeholder="예: 90" required autocomplete="off" spellcheck="false">
+      <span class="bio-unit" id="bio-unit-mcv">fL</span>
+    </div>
+    <p class="bio-wrong" id="bio-bad-mcv" hidden></p>
+  </div>
+<div class="bio-datum">
+    <label for="bio-rdw">RDW-CV</label>
+    <div class="bio-compound">
+      <input id="bio-rdw" type="text" inputmode="decimal" aria-describedby="bio-bad-rdw bio-unit-rdw" placeholder="예: 12.8" required autocomplete="off" spellcheck="false">
+      <span class="bio-unit" id="bio-unit-rdw">%</span>
+    </div>
+    <p class="bio-wrong" id="bio-bad-rdw" hidden></p>
+  </div>
+<div class="bio-datum">
+    <label for="bio-alp">ALP</label>
+    <div class="bio-compound">
+      <input id="bio-alp" type="text" inputmode="decimal" aria-describedby="bio-bad-alp bio-unit-alp" placeholder="예: 65" required autocomplete="off" spellcheck="false">
+      <select id="bio-unit-alp" aria-label="ALP 단위"><option value="U/L">U/L</option><option value="IU/L">IU/L</option></select>
+    </div>
+    <p class="bio-wrong" id="bio-bad-alp" hidden></p>
+  </div>
+<div class="bio-datum">
+    <label for="bio-wbc">백혈구 수</label>
+    <div class="bio-compound">
+      <input id="bio-wbc" type="text" inputmode="decimal" aria-describedby="bio-bad-wbc bio-unit-wbc" placeholder="예: 5.5" required autocomplete="off" spellcheck="false">
+      <select id="bio-unit-wbc" aria-label="백혈구 수 단위"><option value="10³/µL">10³/µL</option><option value="10⁹/L">10⁹/L</option><option value="/µL">/µL</option></select>
+    </div>
+    <p class="bio-wrong" id="bio-bad-wbc" hidden></p>
+  </div>
+      </div>
+    </div>
+    <p class="bio-hint"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 7v.5M11 11h1v6h1"/></svg><span>검진표와 단위를 맞춰 주세요. 단위를 바꾸면 입력값도 환산돼요.</span></p>
+    <p class="bio-err" role="alert" id="bio-err" hidden></p>
+    <p class="sr-only" id="bio-sample-status" role="status"></p>
+    <p class="bio-sampled" id="bio-sampled" hidden>가상의 검진값을 채웠어요. 아래에서 결과를 확인해 보세요.</p>
+    <noscript><p class="bio-noscript">계산하려면 브라우저에서 JavaScript를 켜&nbsp;주세요.</p></noscript>
+    <button class="bio-primary" id="bio-show" type="submit" aria-describedby="bio-privacy">
+      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16v-5m6 5V4m6 12V8"/></svg>내 생체나이 계산하기
+    </button>
+    <p class="bio-privacy" id="bio-privacy">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2M12 14v3"/></svg>
+      <span>입력값은 저장하거나 전송하지 않고 브라우저에서만 계산돼요.</span>
+    </p>
+   </form>
+   <div class="bio-result-stack">
+    <p class="sr-only" id="bio-result-status" role="status"></p>
+        <section id="bio-result" aria-labelledby="bio-reportTitle">
+      <div class="bio-report-cover">
+       
+       <div class="bio-report-title">
+        <h2 tabindex="-1" id="bio-reportTitle">생체나이 결과</h2><span id="bio-badge">입력 중</span>
+        <button type="button" id="bio-share" aria-label="분석 결과 공유" aria-haspopup="dialog" aria-controls="bio-share-dialog" hidden>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 10.5 15.4 6.5M8.6 13.5 15.4 17.5"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></svg>공유
+        </button>
+       </div>
+       <p id="bio-caption">모든 항목을 입력한 뒤 계산해 주세요.</p>
+       
+       <svg class="bio-orbit" aria-hidden="true" viewBox="0 0 200 200">
+        <g fill="none" stroke="#d1e6ff" transform="translate(100 100)">
+          <circle r="86" stroke-opacity=".5" stroke-width=".8"/>
+          <circle r="75" stroke-width="6" stroke-dasharray="1 5.55" opacity=".75"/>
+          <circle r="59" stroke-opacity=".5"/>
+          <circle r="43" stroke-dasharray="5 3" opacity=".45"/>
+          <ellipse rx="94" ry="31" transform="rotate(-32)" opacity=".7"/>
+          <circle cx="-66" cy="-32" r="6" fill="#f2faff"/>
+          <circle cx="-88" cy="29" r="8" fill="#ff775c" stroke="#ffc49e"/>
+          <circle cx="17" cy="-57" r="4" fill="#f2faff"/>
+        </g>
+       </svg>
+      </div>
+      <div class="bio-metrics">
+        
+        <div id="bio-shared-values">
+         <div class="bio-pair">
+          <div class="bio-metric bio-kdm">
+           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3.4-9 4.1 18 3-9H22"/></svg>KDM-BA</h3>
+           <span>생리적 나이</span>
+           <p><strong id="bio-kdm-value">—</strong>세<small class="bio-done" id="bio-kdm-diff"></small></p>
+          </div>
+          <div class="bio-metric bio-pheno">
+           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3.8 13A5.8 5.8 0 0 1 12 4.8 5.8 5.8 0 1 1 20.2 13Z"/><path d="M3 12h5l2-3 3 6 2-3h6"/></svg>PhenoAge</h3>
+           <span>건강 위험 기반 나이</span>
+           <p><strong id="bio-phenoage-value">—</strong>세<small class="bio-done" id="bio-phenoage-diff"></small></p>
+          </div>
+         </div>
+         <div class="bio-chart bio-done" role="group" aria-labelledby="bio-chart-title">
+          <div class="bio-chart-heading">
+           <h3 id="bio-chart-title">나이 비교</h3>
+           <span id="bio-age-label"></span>
+          </div>
+          <div class="bio-chart-grid" aria-hidden="true">
+           <div class="bio-row-labels"><span>KDM-BA</span><span>PhenoAge</span></div>
+           <div class="bio-plot">
+             <div class="bio-track bio-kdm"><i id="bio-kdm-bar"></i></div>
+             <div class="bio-track bio-pheno"><i id="bio-phenoage-bar"></i></div>
+             <i id="bio-age-line"></i>
+             <div id="bio-ticks" class="bio-ticks"></div>
+           </div>
+          </div>
+          <p id="bio-age-gap"></p>
+         </div>
+         <div class="bio-hd">
+          <div class="bio-hd-top">
+           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/></svg>HD <span>항상성 지수</span></h3>
+           <strong id="bio-hd-value">—</strong>
+          </div>
+          <p class="bio-done" id="bio-hd-comparison"></p>
+          <p>값이 작을수록 건강한 20~30세의 평균에 가깝습니다.</p>
+         </div>
+        </div>
+        
+        <div id="bio-warnings" class="bio-warnings" hidden><h3>해석 전 확인해 주세요</h3><ul></ul></div>
+        <p class="bio-disclaimer">연구용 추정값이며, 진단이나 사망 위험, 남은 수명을 예측할 수는 없습니다.</p>
+        <div class="bio-after bio-done">
+          <button type="button" id="bio-edit" class="bio-plain">입력값 수정</button>
+          <button type="button" class="bio-soft bio-reset"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6m-6 0a8.5 8.5 0 1 1 1 7"/></svg>초기화</button>
+        </div>
+        
+      </div>
+    </section>
+    <details class="bio-info">
+     <summary>세 결과는 어떻게 다른가요?</summary>
+     <p><b>KDM-BA</b>는 검사 수치가 어떤 연령대에 가까운지, <b>PhenoAge</b>는 연구에서 비슷한 건강 위험을 보인 연령대가 몇 살인지 나타내요. 두 값의 단위는 ‘세’예요.</p>
+     <p><b>HD</b>는 검진 수치와 기준 집단 사이의 차이를 점수로 표현해요. 생체나이와 직접 비교하지 않아요.</p>
+    </details>
+    <a class="bio-return bio-bottom" href="../../"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 쇼핑 홈으로</a>
+   </div>
+  </div>
+  <section class="pheno-about" aria-label="연구 근거와 한계">
+    <details class="bio-info"><summary>지표별 연구 근거와 계산식</summary>
+      <p>PhenoAge: Levine ME 등 (2018), <a href="https://doi.org/10.18632/aging.101414" target="_blank" rel="noopener">doi:10.18632/aging.101414</a>, Liu Z 등 (2018), <a href="https://doi.org/10.1371/journal.pmed.1002718" target="_blank" rel="noopener">doi:10.1371/journal.pmed.1002718</a>. CRP는 mg/dL의 자연로그를 사용합니다.</p>
+      <p>KDM-BA와 HD: <a href="https://doi.org/10.1007/s11357-021-00480-5" target="_blank" rel="noopener">BioAge 연구</a>. 성별별 회귀 계수와 거리 행렬은 <a href="https://github.com/dayoonkwon/BioAge/tree/997d22d1b32ca2489f74c15ad27fbb0940ddba33" target="_blank" rel="noopener">BioAge GPL-3.0 (997d22d)</a> 및 <a href="https://bioage.dtwdtw.chatgpt.site/" target="_blank" rel="noopener">참고 계산기</a>의 모델을 사용합니다. CRP는 ln(1 + CRP)를 사용합니다. KDM 개발 연구 <a href="https://doi.org/10.1016/j.mad.2005.10.004" target="_blank" rel="noopener">Klemera &amp; Doubal (2006)</a>와 임상 생체나이 연구 <a href="https://doi.org/10.1093/gerona/gls233" target="_blank" rel="noopener">Levine (2013)</a>를 참고하세요.</p>
+    </details>
+    <details class="bio-info"><summary>검진표와 단위 확인</summary>
+      <p>국가 일반건강검진에는 9가지 중 공복 혈당과 크레아티닌만 있습니다. 검진표에 없는 값은 추정하지 마세요. eGFR이 아닌 크레아티닌 수치, 당화혈색소가 아닌 혈당, 림프구 비율(%), RDW-CV(%)를 넣으세요. CRP는 0이나 미만 표기를 사용할 수 없습니다.</p>
+    </details>
+    <details class="bio-info"><summary>한국인에게 쓸 때의 한계</summary>
+      <p>미국 성인 자료로 만든 식이라, 한국인에게 같은 기준이 그대로 맞는지는 충분히 확인되지 않았습니다. 임신 중이거나 급성 질환이 있을 때의 수치로는 해석하지 마세요. 결과는 검진 기관과 측정 방법에 따라 달라질 수 있습니다.</p>
+    </details>
+    <details class="bio-info"><summary>DNA 검사의 PhenoAge와 같은가요?</summary>
+      <p>이 계산기는 혈액검사 수치로 계산합니다. DNA 메틸화로 추정하는 DNAm PhenoAge와는 값이 다를 수 있습니다.</p>
+    </details>
+  </section>
 </main>
+<dialog id="bio-share-dialog" aria-labelledby="bio-share-title" aria-describedby="bio-share-description bio-share-notice">
+ <div class="bio-share-heading">
+  <h2 id="bio-share-title">이 결과를 공유할까요?</h2>
+  <button type="button" id="bio-share-close" aria-label="닫기" autofocus>
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>
+  </button>
+ </div>
+ <p id="bio-share-description">세 가지 결과와 함께 실제 나이와의 차이, 성별에 따른 HD 참고값이 표시됩니다.</p>
+ <div class="bio-share-summary" role="group" aria-label="공유할 결과">
+   <div class="bio-kdm">KDM-BA<strong id="bio-share-kdm"></strong></div>
+   <div class="bio-pheno">PhenoAge<strong id="bio-share-phenoage"></strong></div>
+   <div class="bio-hd">HD<strong id="bio-share-hd"></strong></div>
+ </div>
+ <div id="bio-share-notice">
+  <p>개별 검사 항목의 수치는 공개되지 않습니다.</p>
+  <p><strong>링크를 가진 사람은 누구나 분석 결과와 검진 당시 만 나이 및 성별(만 <span id="bio-share-age"></span>세 · <span id="bio-share-sex"></span>)을 볼 수 있습니다. 보낸 링크는 회수하기 어렵습니다.</strong></p>
+ </div>
+ <div class="bio-actions">
+  <button type="button" id="bio-copy-link">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>링크 복사
+  </button>
+  <button type="button" id="bio-share-native">공유하기</button>
+ </div>
+ <p id="bio-share-status" role="status" aria-live="polite"></p>
+ <input type="url" readonly autocomplete="off" aria-label="직접 복사할 공유 링크" aria-describedby="bio-share-status" id="bio-manual-link" hidden>
+</dialog>
 
   
   <footer class="footer">
@@ -339,7 +410,7 @@
   </div>
   <div class="footer-bottom">
     <p>&copy; 2026 BLime. All rights reserved.</p>
-    <p class="update-time">마지막 업데이트: 2026-11-14 21:10:50</p>
+    <p class="update-time">마지막 업데이트: 2026-12-29 19:52:22</p>
   </div>
 </footer>
   
@@ -405,7 +476,7 @@
   
   <script src="../../js/account_menu.js"></script>
   
-<script src="../../js/phenoage.js"></script>
+<script type="module" src="../../js/bioage/calculator.js"></script>
 
   <script src="../../js/mobile_nav_autohide.js"></script>
 </body>
