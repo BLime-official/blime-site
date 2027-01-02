@@ -7,3 +7,4 @@ data/
 .sync.ffs_db
 js/google_apps_script.js
 
+!payment-benefits/active.json
