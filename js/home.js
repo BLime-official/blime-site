@@ -2,7 +2,7 @@
 // - 페이지 안 링크(#…)는 주소를 바꾸지 않고 부드럽게 스크롤한다. 홈에서 이런 링크는 로고·헤더 메뉴의 홈·하단 탭의 홈(#home)이고, 누르면
 //   홈 맨 위(머리 section#home)로 올라간다(2026-09-27 결정. product_list.js에 있던 것을 웹 개편 3단계에서 옮겼다). 가리키는 요소가 없으면
 //   아무 일도 하지 않는다.
-// - 사용 가능한 쿠폰 줄([data-home-row="coupons"])을 쿠폰 JSON으로 그린다(아래 initCouponRow).
+// - 추천 쿠폰과 결제 혜택을 정적 피드로 그린다. 구형 HTML의 사용 가능한 쿠폰 줄도 지원한다.
 // - 로그인한 사람의 관심상품 줄([data-home-row="favorites"])을 내 관심상품 번호와 혜택 인덱스로 그린다(아래 loadFavorites). 열어 둔 자리를
 //   10초 안에 그리지 못하면 접고 이 페이지에서는 다시 열지 않는다(아래 startFavoritesDeadline).
 (() => {
@@ -19,14 +19,80 @@
         deadline: () => () => {},
     };
 
+    const scrollBehavior = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+
     const initSmoothScroll = () => {
         document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
             anchor.addEventListener('click', (event) => {
-                event.preventDefault();
                 const target = document.getElementById(anchor.getAttribute('href').slice(1));
-                target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (!target) return;
+                event.preventDefault();
+                if (target.id === 'home') {
+                    window.scrollTo({ top: 0, behavior: scrollBehavior() });
+                } else if (target.id === 'home-blog') {
+                    const heading = document.getElementById('blog-heading');
+                    heading?.focus({ preventScroll: true });
+                    heading?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+                } else {
+                    target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+                }
             });
         });
+        const search = document.getElementById('home-search-input');
+        document.querySelector('[data-header-search-link]')?.addEventListener('click', (event) => {
+            if (!search || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            search.focus({ preventScroll: true });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
+        });
+    };
+
+    const initRails = () => {
+        for (const track of document.querySelectorAll('.home-cards, .home-ingredients')) {
+            const controls = track.closest('.home-row')?.querySelector('.rail-controls');
+            const previous = controls?.querySelector('[data-rail="prev"]');
+            const next = controls?.querySelector('[data-rail="next"]');
+            const sync = () => {
+                if (!track.getClientRects().length) {
+                    if (controls) controls.hidden = true;
+                    return;
+                }
+                const max = track.scrollWidth - track.clientWidth;
+                if (!controls) {
+                    track.classList.toggle('at-end', max - track.scrollLeft <= 1);
+                    return;
+                }
+                controls.hidden = max <= 1 || matchMedia('(max-width: 768px)').matches;
+                previous.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
+                next.setAttribute('aria-disabled', String(max - track.scrollLeft <= 1));
+            };
+            controls?.addEventListener('click', (event) => {
+                const button = event.target.closest('button[data-rail]');
+                if (!button || button.getAttribute('aria-disabled') === 'true') return;
+                const stride = track.children[1]?.offsetLeft - track.children[0]?.offsetLeft || track.clientWidth;
+                track.scrollBy({ left: (button === previous ? -1 : 1) * stride, behavior: scrollBehavior() });
+            });
+            track.addEventListener('keydown', (event) => {
+                if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !track.getClientRects().length) return;
+                const links = Array.from(track.children);
+                const index = links.indexOf(event.target);
+                const nextIndex = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: links.length - 1 }[event.key];
+                if (index < 0 || nextIndex === undefined) return;
+                event.preventDefault();
+                links[nextIndex]?.focus();
+            });
+            track.addEventListener('focusin', (event) => {
+                const rect = event.target.getBoundingClientRect();
+                const box = track.getBoundingClientRect();
+                if (rect.left < box.left || rect.right > box.right) {
+                    event.target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+                }
+            });
+            track.addEventListener('scroll', sync, { passive: true });
+            new ResizeObserver(sync).observe(track);
+            window.addEventListener('blime:iherb-code-changed', sync);
+            sync();
+        }
     };
 
     // 사용 가능한 쿠폰 줄. 쿠폰은 쿠폰 전용 빌드가 10분마다 바꾸지만 홈 HTML은 전체 빌드 때만 바뀌어서, 두 빌드가 같은 함수로 쓰는
@@ -97,6 +163,216 @@
         cells.replaceChildren(...coupons.slice(0, COUPON_CELLS).map((coupon) => couponCell(template, coupon)));
         cells.classList.remove('is-loading');
         row.removeAttribute('aria-busy');
+    };
+
+    // 승인된 홈 혜택 영역. 각 피드는 따로 받고 시각 경계마다 같은 목록을 다시 계산한다.
+    const initHomeBenefits = () => {
+        const area = document.querySelector('[data-home-benefits]');
+        const payment = window.BLIME_PAYMENT;
+        const offers = area?.querySelector('[data-home-offers]');
+        if (!payment || !offers) return;
+
+        const guide = area.querySelector('[data-home-price-guide]');
+        const featuredCard = area.querySelector('[data-home-featured]');
+        const paymentCard = area.querySelector('[data-home-payment]');
+        const hint = area.querySelector('.home-benefits-hint');
+        const errorBox = area.querySelector('[data-home-benefits-error]');
+        const copyButton = area.querySelector('[data-featured-copy]');
+        const termsButton = area.querySelector('[data-payment-open]');
+        const retryButton = area.querySelector('[data-benefits-retry]');
+        const codeElement = area.querySelector('[data-featured-code]');
+        const ticket = area.querySelector('.home-benefit-ticket');
+        const ticketSource = ticket.getAttribute('src');
+        const slots = {
+            coupon: { url: `${siteRoot()}coupons/active.json`, data: null, pending: false, failed: false, turn: 0 },
+            payment: { url: `${siteRoot()}payment-benefits/active.json`, data: null, pending: false, failed: false, turn: 0 },
+        };
+        let timer;
+        let renderTimer;
+        let currentFeatured = null;
+        let currentEvents = [];
+        let renderedEvents = '';
+        let retrying = false;
+        // 동일한 신선도 경계에서 오래된 파일이 반복 응답해도 한 번만 재요청한다.
+        const refreshedExpiries = new Set();
+
+        const getFeatured = (feed, now) => {
+            const featured = feed?.featured;
+            if (typeof featured?.code !== 'string' || !featured.code
+                || !(Date.parse(featured.starts_at) <= now && Date.parse(featured.ends_at) > now)) return null;
+            return feed.codes.some((code) => code?.code === featured.code && isLive(code, now)) ? featured : null;
+        };
+
+        const setText = (selector, text) => {
+            const element = area.querySelector(selector);
+            const value = String(text ?? '');
+            if (element.textContent !== value) element.textContent = value;
+        };
+
+        const refresh = (names) => {
+            for (const name of names) {
+                const slot = slots[name];
+                slot.pending = true;
+                slot.failed = false;
+                const turn = ++slot.turn;
+                const request = name === 'payment' ? payment.loadFeed(slot.url) : loadLimit().fetchJson(slot.url);
+                Promise.resolve(request).then((data) => {
+                    if (slot.turn !== turn) return;
+                    if (name === 'coupon' && !Array.isArray(data?.codes)) throw new Error('쿠폰 codes 목록이 없다');
+                    slot.data = data;
+                }).catch(() => {
+                    if (slot.turn !== turn) return;
+                    slot.data = null;
+                    slot.failed = true;
+                }).finally(() => {
+                    if (slot.turn !== turn) return;
+                    slot.pending = false;
+                    clearTimeout(renderTimer);
+                    // 동시에 온 두 응답을 한 프레임에 조립한다. 한쪽이 늦어도 곧 성공한 쪽을 표시한다.
+                    if (Object.values(slots).some((item) => item.pending)) {
+                        renderTimer = setTimeout(reevaluate, 80);
+                    } else {
+                        reevaluate();
+                    }
+                });
+            }
+            reevaluate();
+        };
+
+        function reevaluate() {
+            clearTimeout(timer);
+            clearTimeout(renderTimer);
+            const now = Date.now();
+            currentFeatured = getFeatured(slots.coupon.data, now);
+            currentEvents = payment.liveEvents(slots.payment.data, now);
+            const pending = Object.values(slots).some((slot) => slot.pending);
+            const featured = currentFeatured;
+            const pay = currentEvents.length > 0;
+            const retryPending = retrying && pending;
+            const showOffers = !retryPending && Boolean(featured || pay);
+            const showError = retryPending || (!showOffers && !pending && slots.coupon.failed);
+            const restoreRetryFocus = retrying && !pending && !showError && document.activeElement === retryButton;
+            if (retrying && !pending) {
+                retrying = false;
+                retryButton.removeAttribute('aria-disabled');
+            }
+
+            area.setAttribute('aria-busy', String(pending));
+            area.dataset.variant = showOffers ? (featured && pay ? 'both' : featured ? 'featured' : 'payment')
+                : showError ? 'error' : 'guide';
+            if (showOffers) {
+                const source = ticketSource + (featured && pay ? '' : featured ? '#featured' : '#payment');
+                if (ticket.getAttribute('src') !== source) ticket.setAttribute('src', source);
+            }
+            guide.hidden = showOffers || showError;
+            offers.hidden = !showOffers;
+            errorBox.hidden = !showError;
+            featuredCard.hidden = !featured;
+            paymentCard.hidden = !pay;
+            hint.hidden = !(featured && pay);
+            if (featured) {
+                setText('[data-featured-title]', featured.title);
+                setText('[data-featured-code]', featured.code);
+                setText('[data-featured-period]', featured.period_display);
+                setText('[data-featured-note]', featured.period_note);
+                copyButton.setAttribute('aria-label', `쿠폰 코드 ${featured.code} 복사`);
+            }
+            if (pay) {
+                const summary = payment.summarize(currentEvents);
+                setText('[data-payment-title]', summary.title);
+                setText('[data-payment-subline]', summary.subline);
+                const methods = [...new Set(currentEvents.flatMap((event) => event.benefits.map(payment.methodText)))];
+                setText('[data-payment-methods]', methods.join(' · '));
+                area.querySelector('[data-payment-side]').hidden = Boolean(featured);
+            }
+            if (restoreRetryFocus) (showOffers ? offers : guide).querySelector('h2').focus();
+            const eventSignature = JSON.stringify(currentEvents);
+            if (eventSignature !== renderedEvents) {
+                renderedEvents = eventSignature;
+                area.dispatchEvent(new CustomEvent('blime:payment-events-changed', { bubbles: true, detail: { events: currentEvents } }));
+            }
+
+            const couponDates = [slots.coupon.data?.featured?.starts_at, slots.coupon.data?.featured?.ends_at,
+                ...(slots.coupon.data?.codes || []).map((code) => code?.ends_at)]
+                .map((date) => Date.parse(date)).filter((date) => date > now);
+            const rawEvents = slots.payment.data?.events || [];
+            const paymentChange = payment.nextChange(rawEvents, now);
+            const next = Math.min(...couponDates, paymentChange ?? Infinity);
+            if (Number.isFinite(next)) timer = setTimeout(reevaluate, Math.min(next - now, 2147483647));
+
+            const expired = rawEvents.filter((event) => event && Date.parse(event.valid_until) <= now)
+                .map((event) => `${event.event_id}:${event.valid_until}`)
+                .filter((key) => !refreshedExpiries.has(key));
+            if (expired.length && !slots.payment.pending) {
+                expired.forEach((key) => refreshedExpiries.add(key));
+                refresh(['payment']);
+            }
+            return { featured: currentFeatured, events: currentEvents };
+        }
+
+        copyButton.addEventListener('click', async () => {
+            const displayedCode = codeElement.textContent;
+            const { featured } = reevaluate();
+            if (!featured || featured.code !== displayedCode) return;
+            try {
+                await navigator.clipboard.writeText(featured.code);
+                window.BLIME_AUTH?.showFlash?.('쿠폰 코드가 복사되었습니다.');
+            } catch (error) {
+                if (reevaluate().featured?.code !== displayedCode) return;
+                const range = document.createRange();
+                range.selectNodeContents(codeElement);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                window.BLIME_AUTH?.showFlash?.('자동 복사가 막혀 있어요. 코드를 길게 누르거나 드래그해 복사하세요.');
+            }
+        });
+        termsButton.addEventListener('click', () => {
+            const { events } = reevaluate();
+            if (events.length) termsButton.dispatchEvent(new CustomEvent('blime:payment-conditions', {
+                bubbles: true, detail: { events, reevaluate },
+            }));
+        });
+        retryButton.addEventListener('click', () => {
+            if (retrying) return;
+            const failed = Object.keys(slots).filter((name) => slots[name].failed);
+            if (!failed.length) return;
+            retrying = true;
+            // 포커스를 잃지 않도록 실제 disabled 대신 상태와 클릭 가드를 함께 사용한다.
+            retryButton.setAttribute('aria-disabled', 'true');
+            retryButton.focus({ preventScroll: true });
+            refresh(failed);
+        });
+        const refreshAll = () => refresh(Object.keys(slots));
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) refreshAll();
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') refreshAll();
+        });
+        refreshAll();
+    };
+
+    const initPriceGuide = () => {
+        const trigger = document.querySelector('[data-price-guide-open]');
+        const dialog = document.getElementById('home-price-chooser');
+        if (!trigger || !dialog || typeof dialog.showModal !== 'function') return;
+        const list = dialog.querySelector('[data-price-guide-list]');
+        const empty = dialog.querySelector('[data-price-guide-empty]');
+        trigger.setAttribute('aria-haspopup', 'dialog');
+        trigger.addEventListener('click', (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            const templates = Array.from(document.querySelectorAll('[data-price-guide-basis]'));
+            const prefix = document.documentElement.dataset.iherbCode === 'on' ? 'code:' : '';
+            const template = templates.find((item) => item.dataset.priceGuideBasis === prefix) || templates[0];
+            list.replaceChildren(...(template ? [template.content.cloneNode(true)] : []));
+            empty.hidden = list.childElementCount > 0;
+            dialog.showModal();
+            dialog.querySelector('h2').focus();
+        });
+        dialog.querySelector('[data-price-guide-close]').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('close', () => trigger.focus());
     };
 
     // 관심상품 줄. 로그인한 사람의 관심상품 가운데 혜택(할인 중, 정가 하락, 쿠팡이 더 쌈)이 있는 것을 최대 셋 보인다(사용자 결정 17). 사람마다 달라
@@ -266,6 +542,8 @@
 
     // 쿠폰 줄은 본문 다음에 실리는 이 스크립트가 실행될 때 바로 받는다(DOMContentLoaded를 기다리지 않는다). 열어 둔 관심상품 자리의 마감도 이때 건다.
     initCouponRow();
+    initHomeBenefits();
+    initPriceGuide();
     startFavoritesDeadline();
     // 로그인 확인은 auth.js가 DOMContentLoaded 뒤에 보내므로 그 전에 듣는다. 가격 보기 설정이 바뀌면 받아 둔 값으로 다시 그린다.
     window.addEventListener('blime:auth-state-changed', (event) => loadFavorites(event.detail?.user || null));
@@ -276,5 +554,6 @@
         // 로그인 스크립트를 받지 못했으면 로그인 확인이 오지 않는다. 열어 둔 자리를 접는다.
         if (!window.BLIME_AUTH) foldFavorites();
         initSmoothScroll();
+        initRails();
     });
 })();

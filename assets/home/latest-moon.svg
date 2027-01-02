@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="moon" viewBox="0 0 180 110" preserveAspectRatio="xMidYMid slice">
+ <defs><linearGradient id="night-sky" x2=".86" y2="1"><stop stop-color="#1d3058"/><stop offset="1" stop-color="#626eb1"/></linearGradient>
+ <linearGradient id="moonlight" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff9d4"/><stop offset="1" stop-color="#ffc46e"/></linearGradient></defs>
+ <rect width="180" height="110" fill="url(#night-sky)"/>
+ <g fill="#fffbe7"><circle cx="43" cy="35" r="1.6"/><circle cx="126" cy="64" r="1"/><circle cx="163" cy="32" r="1.7"/><circle cx="62" cy="69" r="1.5"/><circle cx="102" cy="14" r="1.2"/><circle cx="54" cy="18" r="1.1"/><circle cx="23" cy="58" r="1"/>
+ <path d="M115 21q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9M64 39q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6M142 43q0 7 6 7-6 0-6 7 0-7-6-7 6 0 6-7"/></g>
+ <circle cx="91" cy="48" r="39" fill="#ffdaa9" opacity=".06"/>
+ <path d="M92 20A29 29 0 1 0 121 58A28 28 0 0 1 92 20" fill="url(#moonlight)"/>
+ <path d="M0 76Q22 63 42 79T84 88Q102 85 118 78T152 67T180 64V110H0Z" fill="#849edc"/>
+ <path d="M0 99Q15 89 40 88T75 92T111 96T152 76T180 85V110H0Z" fill="#a9c8ed"/>
+ <path d="M0 86Q20 82 37 95T80 105T120 100T180 92V110H0Z" fill="#e2eaff"/>
+</svg>
