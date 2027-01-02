@@ -2441,17 +2441,17 @@ section {
     text-decoration: underline;
 }
 
-/* 혜택 세 페이지(쿠폰·가격 내림·쿠팡 비교)가 같이 쓰는 부품: 본문 여백, 제목, 탭, 구분 버튼, 안내 줄, 빈 화면, '더 보기'.
-   제목과 탭은 partials/benefit_head.html이고 나머지는 페이지 템플릿이 쓴다. 값은 승인된 시안(2026-10-24 웹 개편 2단계)의 것이다.
-   페이지마다 스타일시트는 이 파일과 자기 것 하나뿐이라, 세 페이지가 같이 쓰는 규칙은 페이지 파일이 아니라 여기에 둔다. */
-
-/* 세 페이지의 <main class="benefit-page container">. 탭을 옮겨도 제목과 탭 줄이 뛰지 않도록 위치를 만드는 값(폭, 위아래 여백)을 한곳에 둔다.
-   좌우 여백은 .container가 준다(24px, 휴대폰 16px). 휴대폰의 탭 줄이 화면 끝까지 닿는 -16px(.benefit-tabs)이 그 16px을 전제로 한다.
-   전역 section { margin-bottom: 64px }는 목록 구역 아래에 64px을 더해 시안(본문 아래 여백 40px)보다 벌어지게 하므로 이 안에서는 0이다. */
+/* 혜택 페이지(쿠폰·가격 내림·정가 하락·쿠팡 비교)의 공통 부품.
+   제목과 탐색 탭은 승인 B안 4차 쿠폰 시안의 폭과 여백을 공유한다. 구분 버튼과 목록은 각 페이지의 구성에 따른다.
+   전역 section의 아래 여백 64px은 본문 아래 여백과 겹치므로 이 안에서는 0이다. */
 .benefit-page {
-    max-width: 1200px;
-    padding-top: 28px;
-    padding-bottom: 40px;
+    --benefit-tab-muted: #596272;
+    max-width: 1184px;
+    padding: 28px 36px 40px;
+}
+
+[data-theme="dark"] .benefit-page {
+    --benefit-tab-muted: #c1cad6;
 }
 
 .benefit-page section {
@@ -2459,28 +2459,28 @@ section {
 }
 
 .benefit-title {
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     color: var(--text-primary);
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 800;
 }
 
 /* 밑줄 탭. 탭에는 개수를 쓰지 않는다. 고른 탭은 active 클래스와 aria-current="page"를 단다. */
 .benefit-tabs {
     display: flex;
-    gap: 4px;
-    margin-bottom: 18px;
+    gap: 34px;
+    margin-bottom: 26px;
     border-bottom: 1px solid var(--border-color);
 }
 
 .benefit-tab {
     display: inline-flex;
     align-items: center;
-    min-height: 46px;
+    min-height: 50px;
     margin-bottom: -1px;
-    padding: 0 18px;
+    padding: 0;
     border-bottom: 2px solid transparent;
-    color: var(--text-secondary);
+    color: var(--benefit-tab-muted);
     font-weight: 700;
     text-decoration: none;
 }
@@ -2612,28 +2612,46 @@ section {
     display: none;
 }
 
+@media (max-width: 1040px) {
+    .benefit-page {
+        padding-inline: 24px;
+    }
+}
+
 @media (max-width: 768px) {
     .benefit-page {
-        padding-top: 16px;
-        padding-bottom: 32px;
+        padding: 12px 18px 32px;
     }
 
     .benefit-title {
-        margin-bottom: 4px;
-        font-size: 22px;
+        margin-bottom: 7px;
+        font-size: 27px;
     }
 
-    /* 탭 줄은 화면 가장자리까지 닿고(본문 좌우 여백 16px을 되돌린다) 탭 셋이 폭을 똑같이 나눈다. */
     .benefit-tabs {
-        margin: 0 -16px 14px;
-        padding: 0 8px;
+        gap: 24px;
+        margin: 0 0 18px;
+        padding: 0;
     }
 
     .benefit-tab {
-        flex: 1 1 0;
+        flex: none;
         justify-content: center;
-        padding: 0 4px;
-        font-size: 15px;
+        font-size: 16px;
+    }
+
+    .benefit-tab:first-child {
+        position: relative;
+    }
+
+    .benefit-tab:first-child::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: max(100%, 44px);
+        transform: translateX(-50%);
     }
 
     .benefit-segments {
@@ -2650,6 +2668,12 @@ section {
     .benefit-note {
         margin-bottom: 12px;
         font-size: 12px;
+    }
+}
+
+@media (max-width: 359px) {
+    .benefit-page {
+        padding-inline: 14px;
     }
 }
 
@@ -2690,4 +2714,24 @@ html.app-mode [data-auth-provider="google"],
 html.app-mode [data-google-signin],
 html.app-mode .favorite-google-signin {
     display: none !important;
+}
+
+/* 홈·혜택의 축소된 검색 진입점. */
+.header-search-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    color: var(--text-primary);
+}
+.header-search-link:hover {
+    background: var(--bg-tertiary);
+}
+@media (max-width: 768px) {
+    .header-search-link { display: none; }
+}
+html.app-mode .header-search-link {
+    display: none;
 }

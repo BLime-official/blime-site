@@ -1,69 +1,253 @@
-/* 쿠폰 페이지(coupons.html)만 쓰는 스타일. 홈의 쿠폰 줄(.home-coupons)은 home.css에 있다. base.css 다음에 싣는다.
- * 머리(제목·탭)와 구분 버튼, 빈 화면, '만료된 쿠폰 N개 보기' 단추는 혜택 세 페이지가 같이 쓰는 .benefit-* 부품이라 base.css에 있다. */
+/* 혜택의 쿠폰 페이지. 공통 헤더·하단 내비와 PAYCO 창 스타일은 그대로 사용한다. */
+[data-coupon-page] {
+    --coupon-ink: #18212e;
+    --coupon-sub: #596272;
+    --coupon-line: #e2e6eb;
+    --coupon-soft: #f5f7f9;
+    --coupon-green: #396d0a;
+    --coupon-red: #b6293a;
+    --coupon-rose: #fff2f2;
+    color: var(--coupon-ink);
+}
+[data-theme="dark"] [data-coupon-page] {
+    --coupon-ink: #f5f7fa;
+    --coupon-sub: #c1cad6;
+    --coupon-line: #384454;
+    --coupon-soft: #1c2636;
+    --coupon-green: #a7d879;
+    --coupon-red: #ff9f9e;
+    --coupon-rose: #37232e;
+}
+body[data-page="coupons"] { background: var(--bg-primary); }
+[data-coupon-page] .benefit-segments {
+    display: flex;
+    gap: 6px;
+    padding: 0;
+    margin: 14px 0 18px;
+    background: none;
+}
+[data-coupon-page] .benefit-segment {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 24px;
+    background: var(--coupon-soft);
+    color: var(--coupon-ink);
+    font-size: 15px;
+    flex: none;
+}
+[data-coupon-page] .benefit-segment[aria-selected="true"],
+[data-coupon-page] .benefit-segment[aria-pressed="true"] {
+    background: var(--coupon-ink);
+    color: var(--bg-primary);
+    box-shadow: none;
+}
+.coupon-list-title { font-size: 24px; line-height: 1.4; letter-spacing: -.04em; }
 
-/* Coupon page */
-/* 본문(<main class="benefit-page container">)의 폭과 여백은 혜택 세 페이지가 같이 쓰는 base.css의 .benefit-page가 준다. */
+.coupon-payment-slot .coupon-pay {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 22px 23px;
+    border: 1px solid var(--coupon-line);
+    border-radius: 17px;
+    background: linear-gradient(110deg, var(--coupon-rose), var(--bg-primary));
+    margin-bottom: 26px;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+}
+.coupon-pay-art { width: 72px; flex: none; }
+.coupon-pay-body { flex: 1; min-width: 0; }
+.coupon-pay-brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; font-size: 14px; font-weight: 580; color: var(--coupon-sub); }
+.coupon-pay-brand b { color: var(--coupon-red); font-size: 16px; font-weight: 820; }
+.coupon-pay-body h2 { font-size: 21px; line-height: 1.4; margin: 3px 0 0; letter-spacing: -.045em; }
+.coupon-pay-body p { color: var(--coupon-sub); font-size: 14px; margin: 4px 0 0; }
+.coupon-pay-action,
+.coupon-code-row button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: none;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 13px;
+    border: 1px solid var(--coupon-line);
+    border-radius: 11px;
+    background: var(--bg-primary);
+    color: var(--coupon-ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 660;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.coupon-pay-action:hover,
+.coupon-code-row button:hover { background: var(--coupon-soft); }
+.coupon-payment-hint {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    margin: -12px 0 22px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--coupon-sub);
+    word-break: keep-all;
+}
+.coupon-payment-hint svg { flex: none; margin-top: 2px; }
+
 .coupon-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-/* grid가 UA의 [hidden]을 이기므로 접힌 만료 목록의 숨김은 따로 적는다. 열면 만료 단추('만료된 쿠폰 N개 보기', 열린 동안 '만료된 쿠폰 접기') 바로 아래에 이어진다. */
-.coupon-list[hidden] { display: none; }
-.coupon-list--expired { margin-top: 16px; }
-.coupon-card { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 16px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); box-shadow: var(--shadow-sm); }
-.coupon-card-visual { position: relative; width: 104px; height: 104px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 8px; background: rgba(255, 107, 53, 0.08); }
-.coupon-card-visual img { width: 100%; height: 100%; object-fit: contain; }
-.coupon-card-visual span { position: absolute; max-width: 86px; overflow: hidden; text-overflow: ellipsis; color: var(--primary-text); font-size: 11px; font-weight: 800; }
-.coupon-card--automatic-offer { grid-template-columns: 72px minmax(0, 1fr); column-gap: 14px; }
-.coupon-card--automatic-offer .coupon-card-visual { width: 72px; height: 72px; align-self: start; }
-.coupon-card--automatic-offer .coupon-card-visual img { width: 52px; height: 52px; object-fit: contain; }
+.coupon-list > .coupon-card:only-child { grid-column: 1 / -1; }
+.coupon-list--expired { grid-template-columns: minmax(0, 1fr); margin-top: 10px; }
+.coupon-card {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    gap: 18px 17px;
+    padding: 24px;
+    border: 1px solid var(--coupon-line);
+    border-radius: 18px;
+    background: var(--bg-primary);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+.coupon-card-visual { width: 72px; }
+.coupon-ticket-art { display: block; width: 100%; height: auto; }
 .coupon-card-summary { min-width: 0; }
-.coupon-card-summary h2 { margin-top: 8px; color: var(--text-primary); font-size: 18px; line-height: 1.35; }
-.coupon-period,
-.coupon-condition { margin-top: 8px; color: var(--text-secondary); line-height: 1.5; }
-.coupon-benefit,
-.coupon-uncertain,
-.coupon-chips span { display: inline-flex; border-radius: 999px; font-size: 12px; font-weight: 700; }
-.coupon-benefit { padding: 4px 8px; background: rgba(255, 107, 53, 0.1); color: var(--primary-text); }
-.coupon-uncertain { margin-top: 6px; padding: 3px 7px; background: var(--bg-tertiary); color: var(--text-secondary); }
-.coupon-condition,
-.coupon-chips,
-.coupon-code-row,
-.automatic-offer-label { grid-column: 2; }
-.coupon-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.coupon-chips span { padding: 4px 8px; background: var(--bg-tertiary); color: var(--text-secondary); }
-.coupon-code-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 10px 12px; border: 1px dashed rgba(255, 107, 53, 0.55); border-radius: 8px; }
-.coupon-code-row code { min-width: 0; overflow-wrap: anywhere; color: var(--text-primary); font-weight: 800; }
-.coupon-code-row button { min-height: 36px; display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: var(--primary-text); cursor: pointer; }
-.coupon-card--code { grid-template-columns: 132px minmax(0, 1fr); column-gap: 18px; row-gap: 0; }
-.coupon-card--code .coupon-card-visual { width: 132px; height: 132px; align-self: start; }
-.coupon-card--code .coupon-card-visual img { width: 100%; height: 100%; object-fit: contain; }
-.coupon-card--code .coupon-card-visual-code { max-width: 104px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 14px; font-weight: 900; letter-spacing: 0.4px; transform: none; }
-.coupon-card--code .coupon-code-row { display: flex; align-items: center; gap: 9px; width: min(100%, 275px); margin-top: 12px; padding: 6px 6px 6px 12px; border: 1px dashed rgba(255, 107, 53, 0.55); border-radius: 7px; }
-.coupon-card--code .coupon-code-row button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 36px; width: 36px; min-height: 36px; padding: 0; border: 0; border-radius: 5px; background: var(--primary-color); color: #fff; cursor: pointer; }
-.coupon-card--code .coupon-code-row .coupon-copy-icon { width: 18px; height: 18px; }
-.coupon-card--code .coupon-condition,
-.coupon-card--code .coupon-chips { grid-column: 1 / -1; }
-/* 만료 카드는 흐리지 않고 회색 톤으로 낮춘다. 카드 전체의 opacity는 글자까지 옅게 해 기간·조건이 2.77:1, 혜택 배지가 2.93:1이었다(설계 2026-11-01 §2). 칩은 사이트 공통의 회색 칩 짝이라 그대로 둔다. */
-.coupon-card.is-expired { background: var(--bg-secondary); }
-.coupon-card.is-expired .coupon-card-visual { background: var(--bg-tertiary); }
-.coupon-card.is-expired .coupon-card-visual img { filter: grayscale(1); opacity: 0.45; }
-.coupon-card.is-expired .coupon-benefit { background: var(--bg-tertiary); color: #4B5563; }
-.coupon-card.is-expired .coupon-code-row { border-color: #D1D5DB; }
-[data-theme="dark"] .coupon-card.is-expired .coupon-benefit { color: var(--text-secondary); }
-[data-theme="dark"] .coupon-card.is-expired .coupon-code-row { border-color: #4B5563; }
-/* 그림 위 코드: 쿠폰 그림은 두 테마 모두 밝은 종이라 글자는 종이에 맞춘 진한 색이다. 다크의 --primary-text(#FF6B35)는 종이 위에서 2.70:1이었다(설계 2026-11-01 §4). 만료는 흑백·옅은 그림 위라 회색이고, 다크는 그림이 어두운 칸 위에서 중간 회색이 되어 더 진하다. */
-[data-theme="dark"] .coupon-card-visual span { color: #C2410C; }
-.coupon-card.is-expired .coupon-card-visual span { color: #4B5563; }
-[data-theme="dark"] .coupon-card.is-expired .coupon-card-visual span { color: #1F2937; }
+.coupon-benefit { color: var(--coupon-green); font-size: 22px; font-weight: 720; line-height: 1.4; }
+.coupon-card-summary h3 { margin: 2px 0; color: var(--coupon-ink); font-size: 19px; line-height: 1.4; }
+.coupon-period, .coupon-condition { color: var(--coupon-sub); font-size: 14px; line-height: 1.6; }
+.coupon-period { margin-top: 4px; }
+.coupon-uncertain, .coupon-chips span {
+    display: inline-flex;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: var(--coupon-soft);
+    color: var(--coupon-sub);
+    font-size: 12px;
+    font-weight: 650;
+}
+.coupon-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 0; }
+.coupon-uncertain { margin-top: 4px; }
+.coupon-condition, .coupon-code-row, .automatic-offer-label { grid-column: 1 / -1; }
+.coupon-condition { border-top: 1px dashed var(--coupon-line); padding-top: 15px; }
+.coupon-code-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.coupon-code-row code {
+    min-width: 0;
+    color: var(--coupon-ink);
+    font: 650 16px/1.3 var(--font-mono);
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+.automatic-offer-label { font-weight: 650; color: var(--coupon-ink); }
+.coupon-card.is-expired {
+    grid-template-columns: 54px minmax(0, 1fr);
+    padding: 18px 22px;
+    gap: 10px;
+    background: var(--coupon-soft);
+}
+.coupon-card.is-expired .coupon-card-visual { width: 54px; }
+.coupon-card.is-expired .coupon-ticket-art { filter: grayscale(1); opacity: .65; }
+.coupon-card.is-expired .coupon-benefit { color: var(--coupon-sub); font-size: 15px; }
+.coupon-card.is-expired .coupon-card-summary h3 { color: var(--coupon-sub); font-size: 17px; }
+.coupon-expired-badge {
+    display: inline-flex;
+    padding: 2px 6px;
+    margin-right: 4px;
+    border-radius: 5px;
+    background: var(--bg-primary);
+    color: var(--coupon-sub);
+    font-size: 13px;
+    font-weight: 700;
+}
+.coupon-card.is-expired .coupon-code-row code {
+    color: var(--coupon-sub);
+    text-decoration: line-through;
+    user-select: text;
+    font-size: 15px;
+}
+.coupon-expired-label { color: var(--coupon-sub); font-size: 14px; flex: none; }
+.coupon-expired-automatic { grid-column: 1 / -1; }
+[data-coupon-page] .benefit-empty { color: var(--coupon-sub); }
+.coupon-empty-icon { display: block; margin: 0 auto 7px; }
+[data-coupon-page] .benefit-empty button { min-height: 44px; }
+[data-coupon-page] .benefit-more { margin-top: 16px; }
+[data-coupon-page] .benefit-more button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    color: var(--coupon-sub);
+}
+[data-coupon-page] .benefit-more button::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 1.8px 1.8px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+[data-coupon-page] .benefit-more button[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+[data-coupon-page] [hidden] { display: none !important; }
 
+@media (min-width: 881px) {
+    .coupon-list:not(.coupon-list--expired) > .coupon-card:only-child,
+    .coupon-list--expired > .coupon-card {
+        grid-template-columns: 72px minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, .82fr);
+        grid-template-rows: auto;
+        align-items: center;
+        gap: 22px;
+    }
+    .coupon-list:not(.coupon-list--expired) > .coupon-card:only-child .coupon-condition,
+    .coupon-list--expired .coupon-condition {
+        grid-column: 3;
+        border-top: none;
+        border-inline: 1px dashed var(--coupon-line);
+        padding: 8px 24px;
+    }
+    .coupon-list:not(.coupon-list--expired) > .coupon-card:only-child :is(.coupon-code-row, .automatic-offer-label),
+    .coupon-list--expired :is(.coupon-code-row, .coupon-expired-automatic) { grid-column: 4; }
+    .coupon-list:not(.coupon-list--expired) > .coupon-card:only-child .automatic-offer-label { text-align: center; }
+    .coupon-list--expired > .coupon-card {
+        grid-template-columns: 54px minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, .82fr);
+        gap: 17px;
+    }
+    .coupon-list--expired .coupon-code-row { justify-content: flex-end; gap: 30px; }
+    .coupon-list--expired .coupon-expired-automatic { text-align: right; }
+}
+@media (max-width: 1040px) {
+    .coupon-payment-slot .coupon-pay { padding: 17px; gap: 12px; }
+    .coupon-pay-art { width: 50px; }
+}
 @media (max-width: 768px) {
-    .coupon-list { grid-template-columns: 1fr; }
-    .coupon-card { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 14px; }
-    .coupon-card-visual { width: 72px; height: 72px; }
-    .coupon-card-visual span { max-width: 62px; font-size: 9px; }
-    .coupon-card--code { grid-template-columns: 96px minmax(0, 1fr); column-gap: 12px; row-gap: 0; }
-    .coupon-card--code .coupon-card-visual { width: 96px; height: 96px; align-self: start; }
-    .coupon-card--code .coupon-card-visual-code { max-width: 76px; font-size: 11px; }
-    .coupon-condition,
-    .coupon-chips,
-    .coupon-code-row,
-    .automatic-offer-label { grid-column: 1 / -1; }
+    html.coupon-payment-pending [data-coupon-page] .benefit-tabs { margin-bottom: 88px; }
+    [data-coupon-page] .benefit-segments { margin: 12px 0; }
+    [data-coupon-page] .benefit-segment { font-size: 14px; }
+    .coupon-list-title { font-size: 20px; }
+    .coupon-payment-slot .coupon-pay { gap: 10px; padding: 16px 14px; border-radius: 15px; margin-bottom: 22px; }
+    .coupon-pay-art { width: 39px; }
+    .coupon-pay-brand { font-size: 12px; gap: 4px; }
+    .coupon-pay-brand b { font-size: 14px; }
+    .coupon-pay-body h2 { font-size: 16px; line-height: 1.36; }
+    .coupon-pay-body p { font-size: 12px; }
+    .coupon-pay-action, .coupon-code-row button { font-size: 13px; padding-inline: 10px; }
+    .coupon-pay-action svg { display: none; }
+    .coupon-payment-hint { font-size: 12px; margin-top: -10px; }
+    .coupon-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .coupon-card { grid-template-columns: 54px minmax(0, 1fr); gap: 14px 12px; padding: 18px; }
+    .coupon-card-visual { width: 54px; }
+    .coupon-card.is-expired { grid-template-columns: 43px minmax(0, 1fr); padding: 16px; }
+    .coupon-card.is-expired .coupon-card-visual { width: 43px; }
+    .coupon-benefit { font-size: 20px; }
+    .coupon-card-summary h3 { font-size: 17px; }
+    .coupon-period { font-size: 13px; }
+    .coupon-code-row code { font-size: 15px; }
+    html:not(.app-mode) { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 359px) {
+    .coupon-pay-art { display: none; }
 }

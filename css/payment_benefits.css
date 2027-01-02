@@ -1,0 +1,286 @@
+/* 홈 및 쿠폰 페이지 공통 PAYCO 상세 창. 승인 시안의 색·간격·시트 규격. */
+html.payment-dialog-open,
+html.payment-dialog-open body {
+    overflow: hidden;
+    overscroll-behavior: none;
+    scroll-behavior: auto;
+}
+
+#payco-dialog {
+    --pc-ink: #18212e;
+    --pc-sub: #596272;
+    --pc-line: #e2e6eb;
+    --pc-bg: #fff;
+    --pc-soft: #f5f7f9;
+    --pc-red: #b6293a;
+    --pc-green: #396d0a;
+    --pc-outline: #155bd5;
+    --pc-edge: 28px;
+    --pc-row: 45px;
+    --pc-pad: 18px;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    width: min(560px, calc(100% - 36px));
+    max-width: 100%;
+    max-height: calc(100vh - 44px);
+    max-height: calc(100dvh - 44px);
+    border: 0;
+    border-radius: 24px;
+    box-shadow: 0 24px 90px #0913254d, 0 2px 12px #0b17241a;
+    color: var(--pc-ink);
+    background: var(--pc-bg);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    letter-spacing: -.028em;
+    line-height: 1.48;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+[data-theme="dark"] #payco-dialog {
+    --pc-ink: #f5f7fa;
+    --pc-sub: #c1cad6;
+    --pc-line: #384454;
+    --pc-bg: #111827;
+    --pc-soft: #1c2636;
+    --pc-red: #ff9f9e;
+    --pc-green: #a7d879;
+    --pc-outline: #72beff;
+    box-shadow: 0 0 0 1px var(--pc-line), 0 20px 65px #0007;
+}
+
+#payco-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+#payco-dialog::backdrop { background: rgba(10, 20, 34, .56); }
+[data-theme="dark"] #payco-dialog::backdrop { background: #030812b5; }
+
+.pc-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px calc(var(--pc-edge) - 10px) 14px var(--pc-edge);
+    border-bottom: 1px solid var(--pc-line);
+    flex: none;
+    flex-wrap: wrap;
+}
+#payco-dialog-title {
+    font-size: 23px;
+    line-height: 1.36;
+    letter-spacing: -.05em;
+    font-weight: 720;
+    outline: none;
+}
+#payco-dialog-title strong {
+    color: var(--pc-red);
+    font-weight: 820;
+    letter-spacing: -.04em;
+}
+.pc-count {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--pc-sub);
+    border-radius: 7px;
+    background: var(--pc-soft);
+    padding: 4px 8px;
+    white-space: nowrap;
+}
+#payco-dialog :is(button, a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    text-decoration: none;
+    border: 0;
+}
+#payco-dialog button {
+    background: transparent;
+    color: inherit;
+}
+#payco-dialog svg { flex: none; }
+#payco-dialog .pc-close {
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex: none;
+}
+.pc-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pc-sub) transparent;
+}
+.pc-body:focus-visible { outline: 2px solid var(--pc-outline); outline-offset: -3px; }
+.pc-event { margin: 0; padding: 22px var(--pc-edge) 20px; }
+.pc-event + .pc-event { border-top: 1px solid var(--pc-line); }
+.pc-event h3 {
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -.04em;
+    font-weight: 720;
+}
+.pc-event p {
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 4px 0 0;
+    color: var(--pc-sub);
+    text-wrap: pretty;
+}
+.pc-rates {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    table-layout: fixed;
+    border-radius: 14px;
+    background: var(--pc-soft);
+    margin: 14px 0 10px;
+    padding: 1px var(--pc-pad);
+    font-size: 15px;
+    text-align: left;
+}
+.pc-rates th, .pc-rates td {
+    padding: 7px 0;
+    height: var(--pc-row);
+    vertical-align: middle;
+    line-height: 1.45;
+}
+.pc-rates th { font-weight: 580; text-wrap: pretty; }
+.pc-rates td {
+    width: 35%;
+    padding-left: 12px;
+    text-align: right;
+    font-weight: 650;
+    font-size: 14px;
+}
+.pc-rates tr + tr :is(th, td) { border-top: 1px solid var(--pc-line); }
+.pc-rates td b {
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 760;
+    letter-spacing: -.025em;
+}
+.pc-rates td > span { display: block; }
+.pc-rates .pc-row-conditions {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--pc-sub);
+    margin-top: 3px;
+}
+.pc-discount { color: var(--pc-red); }
+.pc-reward { color: var(--pc-green); }
+.pc-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+    flex-wrap: wrap;
+}
+.pc-expanders { display: flex; flex-wrap: wrap; gap: 0 6px; margin-left: -6px; }
+#payco-dialog .pc-actions :is(button, a) {
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.35;
+    letter-spacing: -.025em;
+    font-weight: 640;
+}
+#payco-dialog .pc-expander { color: var(--pc-sub); padding: 0 6px; gap: 3px; }
+.pc-expander svg { transform: rotate(90deg); transition: transform .16s; }
+.pc-expander[aria-expanded="true"] svg { transform: rotate(-90deg); }
+#payco-dialog .pc-actions .pc-link {
+    padding: 8px 15px;
+    color: var(--pc-bg);
+    background: var(--pc-ink);
+    min-width: 184px;
+    gap: 8px;
+    text-align: center;
+}
+.pc-extra {
+    margin: 10px 0 0;
+    padding: 12px 14px;
+    font-size: 14px;
+    background: var(--pc-soft);
+    border-radius: 11px;
+    color: var(--pc-ink);
+    white-space: pre-wrap;
+}
+.pc-foot {
+    display: flex;
+    gap: 7px;
+    align-items: flex-start;
+    color: var(--pc-sub);
+    font-size: 13px;
+    line-height: 1.55;
+    padding: 16px var(--pc-edge) calc(18px + env(safe-area-inset-bottom, 0px));
+    background: var(--pc-soft);
+    text-wrap: pretty;
+}
+.pc-foot svg { margin-top: 2px; }
+#payco-dialog :is(button, a):focus-visible { outline: 3px solid var(--pc-outline); outline-offset: 2px; }
+
+@media (hover: hover) {
+    #payco-dialog :is(.pc-close, .pc-expander):hover { background: var(--pc-soft); color: var(--pc-ink); }
+    #payco-dialog .pc-link:hover { background: #334866; }
+    [data-theme="dark"] #payco-dialog .pc-link:hover { background: #dbe8f9; }
+}
+@media (max-width: 600px) {
+    #payco-dialog {
+        --pc-edge: 20px;
+        --pc-row: 43px;
+        --pc-pad: 14px;
+        inset: auto 0 0;
+        margin: 0;
+        width: 100%;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - max(24px, env(safe-area-inset-top, 0px)));
+        border-radius: 23px 23px 0 0;
+    }
+    .pc-top { padding-block: 10px; gap: 7px; }
+    #payco-dialog-title { font-size: 20px; }
+    .pc-count { font-size: 12px; padding: 4px 7px; }
+    .pc-event { padding-block: 18px 16px; }
+    .pc-event h3 { font-size: 17px; }
+    .pc-event p { font-size: 13px; }
+    .pc-rates { font-size: 14px; margin: 11px 0 8px; border-radius: 12px; }
+    .pc-rates td { font-size: 13px; }
+    .pc-rates td b { font-size: 19px; }
+    .pc-actions { column-gap: 7px; }
+    #payco-dialog .pc-actions :is(button, a) { font-size: 13px; }
+    #payco-dialog .pc-actions .pc-link { padding-inline: 12px; gap: 5px; min-width: 164px; }
+    .pc-foot { padding-block: 14px calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 355px) {
+    #payco-dialog { --pc-edge: 16px; --pc-pad: 12px; }
+    #payco-dialog-title { font-size: 18px; }
+    .pc-top { gap: 5px; }
+    .pc-event h3 { font-size: 16px; }
+    #payco-dialog .pc-actions .pc-link { padding-inline: 9px; min-width: 153px; }
+    .pc-rates td { padding-left: 6px; }
+}
+@media (max-height: 550px) {
+    #payco-dialog { --pc-row: 40px; max-height: calc(100dvh - 12px); }
+    .pc-top { padding-block: 4px; }
+    .pc-event { padding-block: 14px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #payco-dialog *, #payco-dialog { transition: none; scroll-behavior: auto; animation: none; }
+}
+@media (forced-colors: active) {
+    #payco-dialog, .pc-link, .pc-rates { border: 1px solid CanvasText; }
+    #payco-dialog :focus-visible { outline-color: Highlight; }
+}
